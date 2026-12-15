@@ -99,3 +99,9 @@
 - PC(900px以上)は画面を大きく(スマホ高さ min(78vh,700px)、横長 min(62vh,560px))。マウス環境だけ右上に ← → ボタン(`.wk-nav`、端で折り返し)
 - ROYのモニター: 画面は left14.4% top14% w70.4% h59%。切り替えは鶏のstinger(media/stinger.webp)で覆って1.3秒で差し替え、2.7秒で消す。3.8秒待って次へ
 - stinger は `media/stinger-once.webp`(ループ回数1。元のstinger.webpは無限ループで、消す直前に2周目の鶏が出ていた)
+
+## 入口を円のカルーセルに作り替え(2026/12)
+- 館内マップと部屋を歩く仕組みはやめた。`#mg-tour`は1画面の高さ(100svh)。粒子の背景(`.mg-corridor`/`.mg-sky`)はそのまま
+- `#dp-ring`: 作品アイコン5つ(BOWFLIT/FLASHPASS/まよナビ/YouTube/TWITCH=ROYの顔)を円に並べる。ドラッグで回り、慣性で正面に止まる。正面の説明は隠れている`.mg-mount`の文(`.mg-meta small`、`.mg-plate > p`)から取り、光の色は`--exhibit-light`。←→キー、横ホイールでも回る
+- 正面をタップ(または「見る」)→`#dp-view`(展示)。画面はスマホ枠/画面枠、YouTubeはCRT(`crt.webp`)の中で鶏(`stinger-once.webp`、1.3秒で切替・2.7秒で消す)+グッド/バッド(`dp-vote:<src>`)、TWITCHは顔+「配信を見る」。「← 戻る」で円に戻る。スワイプ・←→で送る
+- コードは`</body>`直前の最後の`<script>`、CSSは`</style>`直前の`#dp-ring`/`#dp-view`
