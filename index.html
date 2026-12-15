@@ -6,15 +6,12 @@
 <meta name="theme-color" content="#0b0b0d">
 <title>DAYPIRATES — Works of ROY</title>
 <style>html,body{margin:0;background:#0b0b0d}
-  #dp-load{position:fixed;inset:0;z-index:100;background:#040507;color:#e9dfcd;transition:opacity .7s ease,visibility .7s;font:500 11px/1 "JetBrains Mono","M PLUS 1 Code",monospace;letter-spacing:.16em}
+  #dp-load{position:fixed;inset:0;z-index:100;background:#040507;transition:opacity .9s ease,visibility .9s}
   #dp-load.is-done{opacity:0;visibility:hidden}
-  #dp-load canvas{position:absolute;inset:0;width:100%;height:100%;transition:opacity .7s ease}
-  #dp-load .lg{position:absolute;left:50%;top:50%;width:min(78vw,720px);height:auto;transform:translate(-50%,-50%);opacity:0;transition:opacity .7s ease}
-  #dp-load.is-lg .lg{opacity:1}#dp-load.is-lg canvas{opacity:0}
-  #dp-load .pc{position:absolute;left:max(20px,4vw);bottom:max(22px,4vh);display:flex;gap:14px;align-items:baseline}
-  #dp-load .pc b{font:600 clamp(40px,7vw,84px)/.8 "General Sans","Archivo",sans-serif;letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:#f4efe4}
-  #dp-load .nm{position:absolute;right:max(20px,4vw);bottom:max(22px,4vh);text-align:right;line-height:1.7;opacity:.6}
-  #dp-load .ln{position:absolute;left:0;bottom:0;height:2px;width:100%;background:#c9b18a;transform-origin:0 50%;transform:scaleX(var(--p,0))}
+  #dp-load canvas{position:absolute;inset:0;width:100%;height:100%}
+  #dp-load .lg{position:absolute;left:50%;top:50%;width:clamp(96px,22vw,150px);height:auto;transform:translate(-50%,-50%) scale(.92);opacity:0;filter:blur(6px);transition:opacity 1.1s ease,transform 1.4s cubic-bezier(.2,.8,.2,1),filter 1.1s ease}
+  #dp-load.is-lg .lg{opacity:1;transform:translate(-50%,-50%);filter:none}
+  #dp-load.is-out .lg{opacity:0;transform:translate(-50%,-50%) scale(1.08);transition-duration:.6s}
   /* Adobe Fonts(本番のみ読み込まれる)。読めない環境では Archivo / Zen Kaku のまま */
   .wf-active #mg-tour .mg-room-title,.wf-active #mg-tour .mg-plate h2,.wf-active .wk-work h3,.wf-active .wk-top h2{font-stretch:normal;letter-spacing:-.005em}
   .wf-active .wk-top h2{font-family:"source-han-sans-cjk-ja","Zen Kaku Gothic New",sans-serif}
@@ -29,7 +26,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=M+PLUS+1+Code:wght@400;500&family=JetBrains+Mono:wght@400..700&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">
 </head>
 <body>
-<div id="dp-load" aria-hidden="true"><canvas></canvas><img class="lg" src="./media/daypirates.webp" alt=""><div class="pc"><b>000</b><span>%  LOADING</span></div><div class="nm">DAYPIRATES<br>WORKS OF ROY</div><i class="ln"></i></div>
+<div id="dp-load" aria-hidden="true"><canvas></canvas><img class="lg" src="./media/daypirates.webp" alt=""></div>
 <div class="dp-wipe" aria-hidden="true"><img src="./media/daypirates.webp" alt=""></div>
 <!-- museum-start -->
 <main>
@@ -122,46 +119,39 @@
 
 </main>
 <script>
-/* 読み込み画面: ロゴが点で集まる */
+/* 読み込み画面: 粒子の輪が読み込みに合わせて閉じ、閉じたら外へ広がってトップの銀河になる */
 (()=>{
-  const box=document.getElementById("dp-load"), cv=box.querySelector("canvas"), num=box.querySelector("b"), x=cv.getContext("2d");
+  const box=document.getElementById("dp-load"), cv=box.querySelector("canvas"), x=cv.getContext("2d");
   const reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
-  const t0=performance.now(), minT=reduce?200:1500, maxT=4200;
-  let loaded=document.readyState==="complete", dots=[], W=0, H=0, dpr=Math.min(3,devicePixelRatio||1), shown=0, done=false;
+  const t0=performance.now(), minT=reduce?200:1700, maxT=4500;
+  let loaded=document.readyState==="complete", W=0, H=0, dpr=Math.min(2,devicePixelRatio||1), shown=0, done=0;
   addEventListener("load",()=>{loaded=true});
   function size(){W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0)}
   size();addEventListener("resize",size);
-  const img=new Image();img.src="./media/daypirates.webp";
-  img.onload=()=>{
-    try{
-      const w=Math.min(W*.78,720), h=w*img.height/img.width, step=Math.max(3,Math.round(w/180));
-      const c=document.createElement("canvas");c.width=Math.round(w);c.height=Math.round(h);
-      const g=c.getContext("2d");g.drawImage(img,0,0,c.width,c.height);
-      const d=g.getImageData(0,0,c.width,c.height).data;
-      for(let y=0;y<c.height;y+=step)for(let q=0;q<c.width;q+=step){const k=(y*c.width+q)*4;if(d[k+3]>140){
-        const a=Math.random()*Math.PI*2, r=Math.max(W,H)*(.4+Math.random()*.6);
-        dots.push({tx:W/2-w/2+q,ty:H/2-h/2+y,sx:W/2+Math.cos(a)*r,sy:H/2+Math.sin(a)*r,d:Math.random()*.35,c:"rgb("+d[k]+","+d[k+1]+","+d[k+2]+")"})}}
-    }catch(e){dots=[];box.classList.add("is-lg")}
-  };
+  const N=innerWidth<700?520:900, P=[];
+  for(let i=0;i<N;i++){const a=i/N*Math.PI*2;P.push({a,j:(Math.random()-.5),s:Math.random(),v:.6+Math.random()*.8,o:Math.random()*6.28,
+    sx:(Math.random()-.5)*2,sy:(Math.random()-.5)*2})}
   function tick(now){
-    const t=now-t0, real=loaded?1:Math.min(.9,document.querySelectorAll("img[src]").length?(t/maxT)*1.6:.3);
-    const target=Math.min(real,t/minT);
-    shown+=(target-shown)*.12;
-    num.textContent=String(Math.round(shown*100)).padStart(3,"0");
-    box.style.setProperty("--p",shown.toFixed(3));
-    x.clearRect(0,0,W,H);
-    const k=Math.min(1,t/(minT*.9));
-    if(k>=1&&dots.length)box.classList.add("is-lg");
-    for(const p of dots){
-      const e=Math.max(0,Math.min(1,(k-p.d)/(1-p.d))), f=1-Math.pow(1-e,4);
-      x.globalAlpha=.25+f*.75;x.fillStyle=p.c;
-      x.fillRect(Math.round((p.sx+(p.tx-p.sx)*f)*dpr)/dpr,Math.round((p.sy+(p.ty-p.sy)*f)*dpr)/dpr,1.5,1.5);
+    const t=now-t0, real=loaded?1:Math.min(.9,t/maxT*1.5), target=Math.min(real,t/minT);
+    shown+=(target-shown)*.08;
+    const R=Math.min(W,H)*.2+34, cx=W/2, cy=H/2;
+    x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,W,H);x.globalCompositeOperation="lighter";
+    const out=done?Math.min(1,(now-done)/900):0, eo=1-Math.pow(1-out,3);
+    for(const p of P){
+      // 輪の上に並ぶ前は散らばっていて、読み込みが進んだ角度まで輪に集まる
+      const reach=p.a/(Math.PI*2), on=Math.max(0,Math.min(1,(shown-reach)*6+.0)), f=1-Math.pow(1-on,3);
+      const a=p.a-Math.PI/2+t*.00012*p.v, rr=R*(1+p.j*.08*(1-f*.6))*(1+eo*(2.4+p.s*2.5));
+      const hx=cx+Math.cos(a)*rr, hy=cy+Math.sin(a)*rr, fx=cx+p.sx*W*.55, fy=cy+p.sy*H*.55;
+      const px=fx+(hx-fx)*f, py=fy+(hy-fy)*f;
+      const tw=.6+.4*Math.sin(t*.003*p.v+p.o), al=(.12+.75*f)*tw*(1-eo);
+      x.fillStyle="rgba("+(f>.5?"232,206,160":"170,175,230")+","+al.toFixed(3)+")";
+      const z=(p.s>.93?2:1.1)*(1+f*.3);x.fillRect(px-z/2,py-z/2,z,z);
     }
-    if((shown>.985&&loaded&&t>minT)||t>maxT+800){
-      if(!done){done=true;num.textContent="100";box.classList.add("is-done");setTimeout(()=>box.remove(),900)}
-      return;
-    }
-    requestAnimationFrame(tick);
+    // 進み具合の細い線(輪の内側)
+    if(!done){x.globalCompositeOperation="source-over";x.strokeStyle="rgba(232,206,160,.55)";x.lineWidth=1;x.beginPath();x.arc(cx,cy,R-10,-Math.PI/2,-Math.PI/2+Math.PI*2*shown);x.stroke()}
+    if(shown>.6)box.classList.add("is-lg");
+    if(!done&&((shown>.985&&loaded&&t>minT)||t>maxT+800)){done=now;box.classList.add("is-out");setTimeout(()=>box.classList.add("is-done"),350);setTimeout(()=>box.remove(),1300)}
+    if(!done||now-done<1300)requestAnimationFrame(tick);
   }
   requestAnimationFrame(tick);
 })();
@@ -999,6 +989,20 @@ figure.dev .scr img,#dp-view .dv-fig.dev .scr img,.wk-track figure.dev .scr img{
 figure.dev .frm,#dp-view .dv-fig.dev .frm,.wk-track figure.dev .frm{position:absolute;inset:0;display:block;width:100%!important;height:100%!important;pointer-events:none;border-radius:0!important;box-shadow:none!important;object-fit:fill;aspect-ratio:auto!important;background:none!important}
 .wk-plate figure.dev.is-phone{height:var(--h)!important;width:calc(var(--h) * 409 / 773)!important}
 .wk-plate figure.dev.is-screen{height:auto!important;width:min(calc(100vw - 40px),calc(var(--h) * 1548 / 1016))!important;max-width:none;aspect-ratio:1548/1016!important}
+/* 端末の枠は動かさず、中の画面だけ横に送る。画像は切り抜かず全体を見せる */
+figure.dev .scr img,#dp-view .dv-fig.dev .scr img,.wk-track figure.dev .scr img,.wk-shots.is-dev .wk-plate img,#dp-view .dv-slide img{display:block;width:100%!important;height:100%!important;object-fit:contain!important;object-position:center!important;background:#000;border-radius:0!important;box-shadow:none!important;aspect-ratio:auto!important;pointer-events:none;user-select:none;-webkit-user-drag:none}
+#dp-view .dv-fig.dev .dv-track{position:absolute;inset:0}
+#dp-view .dv-fig.dev{transform:none}
+.wk-shots.is-dev{display:grid;justify-items:center}
+.wk-shots.is-dev figure.dev{height:var(--h);width:calc(var(--h) * 409 / 773)}
+.wk-shots.is-dev.is-screen figure.dev{height:auto;width:min(calc(100vw - 40px),calc(var(--h) * 1548 / 1016),1100px);aspect-ratio:1548/1016}
+.wk-shots.is-dev .wk-track{position:absolute;inset:0;margin:0!important;padding:0!important;gap:0!important;scroll-padding:0!important;height:100%}
+.wk-shots.is-dev .wk-plate{flex:0 0 100%!important;width:100%!important;height:100%!important;scroll-snap-align:center;scroll-snap-stop:always;display:block}
+.wk-shots.is-dev .wk-nav{right:0}
+/* トップの背景は銀河に置き換え(元の廊下の粒子は隠す) */
+#mg-tour .mg-sticky>.dr-orbit{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none}
+#mg-tour .mg-corridor,#mg-tour .mg-sky,#mg-tour .mg-haze{opacity:0!important}
+#mg-tour .mg-sticky{background:radial-gradient(120% 80% at 50% 46%,#0d0b16 0,#040507 70%)}
 </style>
 <script type="application/json" id="mg-library">{"rooms":[[{"src":"./media/bowflit-icon.webp","cap":"BOWFLIT","style":"logo","url":"","w":512,"h":512},{"src":"./media/room-3-1.webp","cap":"タイトルバナー","style":"wide","url":"","w":1200,"h":675},{"src":"./media/room-3-2.webp","cap":"公式サイト","style":"screen","url":"","w":1200,"h":1001},{"src":"./media/room-3-3.webp","cap":"ユニーク紹介 · SPLASH","style":"screen","url":"","w":1200,"h":998},{"src":"./media/room-3-4.webp","cap":"キャラクター図鑑","style":"screen","url":"","w":1200,"h":1019},{"src":"./media/room-3-5.webp","cap":"WIDOW の能力とストーリー","style":"screen","url":"","w":1200,"h":1021},{"src":"./media/room-3-6.webp","cap":"4種類のキャラコン","style":"screen","url":"","w":1200,"h":1020},{"src":"./media/room-3-7.webp","cap":"動くマント","style":"screen","url":"","w":1200,"h":1018},{"src":"./media/room-3-8.webp","cap":"実績と熟練度バッジ","style":"screen","url":"","w":1200,"h":1019},{"src":"./media/room-3-9.webp","cap":"相性とテクニック","style":"screen","url":"","w":1200,"h":1020}],[{"src":"./media/flashpass-icon.webp","cap":"FLASHPASS","style":"logo","url":"","w":512,"h":512},{"src":"./media/room-1-2.webp","cap":"ホームと次の課題","style":"phone","url":"","w":720,"h":1561},{"src":"./media/room-1-3.webp","cap":"集中タイマー","style":"phone","url":"","w":720,"h":1561},{"src":"./media/room-1-4.webp","cap":"英単語で戦う探索","style":"phone","url":"","w":720,"h":1561},{"src":"./media/room-1-5.webp","cap":"毎日の勉強時間の記録","style":"phone","url":"","w":720,"h":1561}],[{"src":"./media/mayonavi-icon.webp","cap":"まよナビ","style":"logo","url":"","w":560,"h":549},{"src":"./media/mayonavi-1.webp","cap":"トップ","style":"phone","url":"","w":640,"h":1387},{"src":"./media/mayonavi-2.webp","cap":"ボス一覧","style":"phone","url":"","w":640,"h":1387},{"src":"./media/mayonavi-3.webp","cap":"モンスター詳細","style":"phone","url":"","w":640,"h":1387},{"src":"./media/mayonavi-4.webp","cap":"モンスター一覧","style":"phone","url":"","w":640,"h":1387},{"src":"./media/mayonavi-5.webp","cap":"エリアマップ","style":"phone","url":"","w":640,"h":1387},{"src":"./media/mayonavi-6.webp","cap":"料理","style":"phone","url":"","w":640,"h":1387}],[{"src":"./media/room-8-1.webp","cap":"えげつないバケモンが執着してくるゲーム","style":"video","url":"https://www.youtube.com/watch?v=nzSnmV1PZWQ","w":1200,"h":675},{"src":"./media/room-8-2.webp","cap":"ワガママ女の機嫌を取ろう！","style":"video","url":"https://www.youtube.com/watch?v=dhXs3yYp8zw","w":1200,"h":675},{"src":"./media/room-8-3.webp","cap":"みーんな逆張り","style":"video","url":"https://www.youtube.com/watch?v=NvmpdORaaFA","w":1200,"h":675},{"src":"./media/room-8-4.webp","cap":"あなたとは分かり合えません 【コードネーム】","style":"video","url":"https://www.youtube.com/watch?v=OZa89abChM4","w":1200,"h":675}],[{"src":"./media/room-9-1.webp","cap":"ROY","style":"logo","url":"","w":1000,"h":1000}]],"sting":"./media/stinger-once.webp"}</script>
 <script>
@@ -1102,7 +1106,9 @@ figure.dev .frm,#dp-view .dv-fig.dev .frm,.wk-track figure.dev .frm{position:abs
       sec.innerHTML='<div class="wk-body"><div class="wk-head"><span class="wk-icon'+(w.full?" is-full":"")+'"><img src="./media/'+w.icon+'" alt="" loading="lazy"></span>'
         +'<div><h3 id="wt-'+w.id+'"'+(/^[\x00-\x7f]+$/.test(name)?'':' class="is-jp"')+'>'+esc(name)+'</h3><p class="wk-cat">'+esc(d.cat)+'</p></div></div>'
         +'<p class="wk-desc">'+esc(d.desc)+'</p>'+(links?'<div class="wk-links">'+links+'</div>':'')+'</div>'
-        +'<div class="wk-shots"><div class="wk-track">'+slides.map(s=>'<div class="wk-plate">'+fig(s)+'</div>').join("")+'</div>'+(slides.length>1?'<div class="wk-dots">'+slides.map((s,k)=>'<button type="button" aria-label="'+(k+1)+'枚目"></button>').join("")+'</div>':'')+'</div>';
+        +(()=>{const dv=slides.length&&DEV[slides[0].style]&&slides.every(s=>s.style===slides[0].style)?slides[0].style:null;
+          const tr='<div class="wk-track">'+slides.map(s=>'<div class="wk-plate">'+(dv?'<img src="'+esc(s.src)+'" alt="'+esc(s.cap)+'" loading="lazy" decoding="async" draggable="false">':fig(s))+'</div>').join("")+'</div>';
+          return dv?'<div class="wk-shots is-dev is-'+dv+'"><figure class="is-'+dv+' dev"><span class="scr">'+tr+'</span><img class="frm" src="'+DEV[dv]+'" alt="" loading="lazy" draggable="false"></figure>':'<div class="wk-shots">'+tr})()+(slides.length>1?'<div class="wk-dots">'+slides.map((s,k)=>'<button type="button" aria-label="'+(k+1)+'枚目"></button>').join("")+'</div>':'')+'</div>';
       list.append(sec);
       index.insertAdjacentHTML("beforeend",'<li><a href="#w-'+w.id+'">'+esc(name)+'</a></li>');
     });
@@ -2744,7 +2750,7 @@ sticky.append(view);
 const vstage=view.querySelector('.dv-stage'),vctl=view.querySelector('.dv-ctl');
 const THUMB='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10v11H3V10zm2 11V10l4.5-7.5c1.4 0 2.5 1.1 2.5 2.5V9h4.6c1.3 0 2.2 1.2 1.9 2.4l-2 8.1c-.2.9-1 1.5-1.9 1.5z"/></svg>';
 const cache=new Map();const load=src=>{if(!cache.has(src)){const im=new Image();im.decoding='async';im.src=src;cache.set(src,(im.decode?im.decode():Promise.resolve()).catch(()=>{}))}return cache.get(src)};
-const slidesOf=it=>lib.rooms[it.room-1].filter(s=>s.style!=='logo');
+const slidesOf=it=>{const a=lib.rooms[it.room-1].filter(s=>s.style!=='logo'),b=a.filter(s=>s.style!=='wide');return b.length?b:a};
 function preload(it){slidesOf(it).slice(0,2).forEach(s=>load(s.src))}
 let cur=null,page=0,busy=false,stingBlob=null;
 const getSting=()=>stingBlob||(stingBlob=fetch(lib.sting).then(r=>r.ok?r.blob():null).catch(()=>null).then(b=>{if(!b)stingBlob=null;return b}));
@@ -2766,10 +2772,12 @@ function build(){const sl=slidesOf(cur);track=null;vbar.hidden=true;vdots.replac
   if(sl.length>1)sl.forEach((_,k)=>{const d=document.createElement('button');d.type='button';d.setAttribute('aria-label',(k+1)+'枚目');d.onclick=()=>to(k);vdots.append(d)});
   if(isVideo()){const fig=document.createElement('figure');fig.className='dv-fig is-tv';fig.innerHTML='<div class="dv-screen"><img alt=""></div><img class="dv-frame" src="./media/crt.webp" alt="">';
     size(fig,sl[0]);vstage.replaceChildren(fig);showVideo();return}
+  const dv=sl[0].style==='phone'?'phone':'screen';
+  const fig=document.createElement('figure');fig.className='dv-fig dev is-'+dv;fig.innerHTML='<span class="scr"></span><img class="frm" src="./media/frame-'+(dv==='phone'?'phone':'monitor')+'.webp" alt="" draggable="false">';
   track=document.createElement('div');track.className='dv-track';
-  sl.forEach(s=>{const c=document.createElement('div');c.className='dv-slide';const fig=document.createElement('figure');fig.className='dv-fig is-'+(s.style==='phone'?'phone':'screen');
-    fig.classList.add('dev');fig.innerHTML='<span class="scr"><img alt="'+esc(s.cap)+'" src="'+s.src+'" draggable="false"></span><img class="frm" src="./media/frame-'+(s.style==='phone'?'phone':'monitor')+'.webp" alt="" draggable="false">';c.append(fig);track.append(c)});
-  vstage.replaceChildren(track);fitTrack();if(sl.length>1)vbar.hidden=false;
+  sl.forEach(s=>{const c=document.createElement('div');c.className='dv-slide';c.innerHTML='<img alt="'+esc(s.cap)+'" src="'+s.src+'" draggable="false">';track.append(c)});
+  fig.firstChild.append(track);size(fig,{style:dv});vstage.replaceChildren(fig);if(sl.length>1)vbar.hidden=false;
+
   track.addEventListener('scroll',()=>requestAnimationFrame(barSync),{passive:true});
   // PCはマウスでもつかんで送れる
   let dg=null;track.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button)return;dg={x:e.clientX,l:track.scrollLeft,p:page};track.classList.add('is-drag');track.setPointerCapture(e.pointerId)});
@@ -2777,7 +2785,7 @@ function build(){const sl=slidesOf(cur);track=null;vbar.hidden=true;vdots.replac
   const up=e=>{if(!dg)return;const dx=e.clientX-dg.x,p=dg.p;dg=null;track.classList.remove('is-drag');to(Math.abs(dx)>40?p+(dx<0?1:-1):p)};
   track.addEventListener('pointerup',up);track.addEventListener('pointercancel',up);
   barSync();mark()}
-function fitTrack(){if(!track)return;const sl=slidesOf(cur);[...track.children].forEach((c,k)=>size(c.firstChild,sl[k],track.clientWidth,track.clientHeight))}
+function fitTrack(){if(!track)return;const f=track.closest('.dv-fig');if(f)size(f,{style:f.classList.contains('is-phone')?'phone':'screen'})}
 function to(k){const n=slidesOf(cur).length;k=Math.max(0,Math.min(n-1,k));if(track){track.scrollTo({left:k*track.clientWidth,behavior:reduce.matches?'auto':'smooth'});return}
   if(isVideo())stepVideo(k)}
 function showVideo(){const sl=slidesOf(cur),fig=vstage.querySelector('.is-tv');if(!fig)return;const im=fig.querySelector('.dv-screen img');im.src=sl[page].src;im.alt=sl[page].cap;mark();load(sl[(page+1)%sl.length].src)}
@@ -2810,29 +2818,36 @@ view.querySelector('.dv-back').onclick=close;
 let sx=null;view.addEventListener('touchstart',e=>{e.stopPropagation();sx=!isVideo()||e.target.closest('button,a')?null:{x:e.touches[0].clientX,y:e.touches[0].clientY}},{passive:true});
 view.addEventListener('touchend',e=>{e.stopPropagation();if(!sx)return;const dx=e.changedTouches[0].clientX-sx.x,dy=e.changedTouches[0].clientY-sx.y;sx=null;if(Math.abs(dx)>44&&Math.abs(dx)>Math.abs(dy)*1.4)step(dx<0?1:-1)},{passive:true});
 view.addEventListener('wheel',e=>e.stopPropagation(),{passive:true});
-addEventListener('resize',()=>{if(!view.classList.contains('is-open'))return;if(track){fitTrack();track.scrollLeft=page*track.clientWidth}else{const f=vstage.querySelector('.dv-fig');const sl=slidesOf(cur);if(f)size(f,sl.length?sl[page]:{style:'solo'})}});
-// 円の足元の粒子の軌道。円と一緒に回り、正面の作品の色に染まる
-const orbit=ring.querySelector('.dr-orbit'),og=orbit.getContext('2d');let ow=0,oh=0,odpr=1,orot=0,ospin=0,oraf=0,ovis=true;
-const P=[];for(let i=0;i<420;i++)P.push({a:Math.random()*Math.PI*2,r:1+(Math.random()-.5)*.16*Math.pow(Math.random(),.6),h:(Math.random()-.5)*.5,s:Math.random(),tw:Math.random()*6.28,sp:.6+Math.random()*.8});
-const D=[];for(let i=0;i<70;i++)D.push({x:Math.random(),y:Math.random(),v:.2+Math.random()*.6,s:Math.random()});
-function osize(){odpr=Math.min(2,devicePixelRatio||1);ow=ring.clientWidth;oh=ring.clientHeight;orbit.width=ow*odpr;orbit.height=oh*odpr}
+addEventListener('resize',()=>{if(!view.classList.contains('is-open'))return;if(track){fitTrack();requestAnimationFrame(()=>track.scrollLeft=page*track.clientWidth)}else{const f=vstage.querySelector('.dv-fig');const sl=slidesOf(cur);if(f)size(f,sl.length?sl[page]:{style:'solo'})}});
+// 背景の銀河: 円と同じ面に粒子の渦。円を回すと一緒に回り、正面の作品の色に染まる
+const orbit=ring.querySelector('.dr-orbit');sticky.insertBefore(orbit,ring);const og=orbit.getContext('2d');let ow=0,oh=0,odpr=1,orot=0,ospin=0,oraf=0,ovis=true,odim=1;
+const small=matchMedia('(max-width:700px)').matches,NP=small?1700:3200;
+const P=[];for(let i=0;i<NP;i++){const r=.12+Math.pow(Math.random(),.75)*1.9,arm=i%2,sp=(Math.random()-.5)*(.35+r*.25);
+  P.push({r,a:arm*Math.PI+r*2.4+sp,h:(Math.random()-.5)*(.06+.05/r),s:Math.random(),tw:Math.random()*6.28,w:.25/Math.pow(r,1.2)})}
+const S=[];for(let i=0;i<(small?260:520);i++)S.push({x:Math.random(),y:Math.random(),d:.2+Math.random()*.8,s:Math.random()});
+function osize(){odpr=Math.min(2,devicePixelRatio||1);ow=sticky.clientWidth;oh=sticky.clientHeight;orbit.width=ow*odpr;orbit.height=oh*odpr}
 function orgb(){const c=getComputedStyle(ring).getPropertyValue('--glow').match(/\d+/g);return c?c.slice(0,3).map(Number):[201,177,138]}
 let ocol=[201,177,138],ocolT=ocol;
-function odraw(t){oraf=0;if(!ovis||view.classList.contains('is-open'))return;if(orbit.width!==Math.round(ring.clientWidth*odpr))osize();
-  const w=ow,h=oh,R=Math.min(w*.36,360)*1.06,Ry=Math.min(w*.07,46),s=parseFloat(getComputedStyle(els[0]).width)||120,cy=h*parseFloat(getComputedStyle(ring).getPropertyValue('--cy'))/100+s*.62;
-  const d=rot-orot;orot=rot;ospin=ospin*.9+Math.abs(d)*.1;ocol=ocol.map((v,i)=>v+(ocolT[i]-v)*.06);
+function odraw(t){oraf=0;if(!ovis)return;if(orbit.width!==Math.round(sticky.clientWidth*odpr)||orbit.height!==Math.round(sticky.clientHeight*odpr))osize();
+  const w=ow,h=oh,R=Math.min(w*.36,360),cy=h*(parseFloat(getComputedStyle(ring).getPropertyValue('--cy'))||46)/100,cx=w/2,tilt=.25;
+  const d=rot-orot;orot=rot;ospin=ospin*.9+Math.abs(d)*.1;ocol=ocol.map((v,i)=>v+(ocolT[i]-v)*.05);
+  const dimT=view.classList.contains('is-open')?.35:1;odim+=(dimT-odim)*.08;
   og.setTransform(odpr,0,0,odpr,0,0);og.clearRect(0,0,w,h);og.globalCompositeOperation='lighter';
-  const [r,g,b]=ocol.map(Math.round),boost=1+Math.min(3,ospin*40),pk=pulse?Math.max(0,1-(t-pulse)/900):0;
-  for(const p of P){const a=p.a-rot/N*Math.PI*2+t*.00003*p.sp,z=Math.cos(a),k=(z+1)/2,x=w/2+Math.sin(a)*R*p.r,y=cy+z*Ry*1.35*p.r-(1-k)*Ry*1.1+p.h*6;
-    const tw=.55+.45*Math.sin(t*.002*p.sp+p.tw),front=Math.max(0,1-Math.abs(Math.atan2(Math.sin(a),Math.cos(a)))/.9);
-    const al=(.06+.5*k*k)*tw*boost*(1+front*1.4+pk*front*3)*(p.s>.9?1.6:1);og.fillStyle='rgba('+r+','+g+','+b+','+Math.min(1,al).toFixed(3)+')';
-    const sz=(p.s>.93?2:1.1)*(.6+.6*k);og.fillRect(x-sz/2,y-sz/2,sz,sz)}
-  // 正面から立ちのぼる光の粒
-  for(const q of D){q.y-=q.v*.0012*(1+ospin*20);if(q.y<0){q.y=1;q.x=Math.random()}const x=w/2+(q.x-.5)*s*1.6,y=cy-(1-q.y)*h*.42,al=Math.sin(q.y*Math.PI)*(.18+.4*q.s);
-    og.fillStyle='rgba('+r+','+g+','+b+','+al.toFixed(3)+')';og.fillRect(x,y,1.2,1.2)}
+  const [r,g,b]=ocol,boost=1+Math.min(2.5,ospin*30),pk=pulse?Math.max(0,1-(t-pulse)/1100):0,turn=rot/N*Math.PI*2;
+  // 遠くの星: 回すと奥ほどゆっくり流れる
+  for(const q of S){let x=(q.x-turn*.03*q.d)%1;if(x<0)x+=1;const al=(.15+.45*q.s)*(.6+.4*Math.sin(t*.001*q.d+q.s*9))*odim;
+    og.fillStyle='rgba(210,215,255,'+al.toFixed(3)+')';const z=.6+q.d*.9;og.fillRect(x*w,q.y*h,z,z)}
+  // 渦
+  for(const p of P){const a=p.a-turn+t*.00004*p.w*(1+ospin*20),z=Math.cos(a),rr=p.r*R,x=cx+Math.sin(a)*rr,y=cy+(z*rr*tilt)+p.h*R;
+    if(x<-4||x>w+4||y<-4||y>h+4)continue;
+    const k=(z+1)/2,core=Math.max(0,1-p.r/.9),tw=.65+.35*Math.sin(t*.0015+p.tw);
+    const mr=Math.round(r*(1-core*.5)+255*core*.5),mg=Math.round(g*(1-core*.5)+245*core*.5),mb=Math.round(b*(1-core*.5)+235*core*.5);
+    const fr=Math.max(0,1-Math.abs(Math.atan2(Math.sin(a),Math.cos(a)))/1.2);
+    const al=Math.min(1,(.3+.7*k)*(.75+core)*tw*boost*(1+pk*fr*2.5)*(1.5-p.r*.35)*1.25)*odim;
+    og.fillStyle='rgba('+mr+','+mg+','+mb+','+al.toFixed(3)+')';const sz=(p.s>.95?2.6:1.4)*(.7+.7*k);og.fillRect(x-sz/2,y-sz/2,sz,sz)}
   og.globalCompositeOperation='source-over';oraf=requestAnimationFrame(odraw)}
 const okick=()=>{if(!oraf&&ovis)oraf=requestAnimationFrame(odraw)};
-new IntersectionObserver(es=>{ovis=es[0].isIntersecting&&!document.hidden;okick()}).observe(ring);
+new IntersectionObserver(es=>{ovis=es[0].isIntersecting&&!document.hidden;okick()}).observe(sticky);
 document.addEventListener('visibilitychange',()=>{ovis=!document.hidden;okick()});
 const _sf=setFront;setFront=function(f){_sf(f);ocolT=orgb()};
 view.addEventListener('transitionend',okick);
