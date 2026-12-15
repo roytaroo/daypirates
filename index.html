@@ -616,12 +616,14 @@ html{scrollbar-gutter:stable}
 .wk-roy .wk-link img{width:18px;height:18px}
 .wk-tv{position:relative;width:min(100%,560px);aspect-ratio:1349/1166;margin:clamp(40px,6vw,64px) auto 0}
 .wk-tv-frame{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;filter:drop-shadow(0 30px 40px #0a1260aa)}
-.wk-tv-screen{position:absolute;left:15.2%;top:14.2%;width:69.6%;height:58.6%;overflow:hidden;background:#000;border-radius:3%}
+.wk-tv-screen{position:absolute;left:14.4%;top:14%;width:70.4%;height:59%;overflow:hidden;background:#000;border-radius:3%}
 .wk-tv-screen::after{content:"";position:absolute;inset:0;pointer-events:none;
   background:repeating-linear-gradient(0deg,#0000 0 2px,#00000024 2px 3px),radial-gradient(120% 90% at 50% 45%,#0000 55%,#0008)}
 .wk-tv-screen a{position:absolute;inset:0;opacity:0;transition:opacity .5s ease;pointer-events:none}
 .wk-tv-screen a.is-on{opacity:1;pointer-events:auto}
 .wk-tv-screen img{width:100%;height:100%;object-fit:cover;display:block}
+.wk-tv-sting{position:absolute;inset:0;z-index:1;pointer-events:none}
+.wk-tv-sting img{width:100%;height:100%;object-fit:cover;display:block}
 .wk-tv-cap{margin-top:14px;font:500 13px/1.6 var(--jp);color:#e6e9ff;min-height:1.6em}
 .wk-foot{padding:clamp(64px,9vw,112px) 20px max(40px,env(safe-area-inset-bottom));display:grid;justify-items:center;gap:20px;text-align:center;border-top:1px solid var(--line)}
 .wk-foot img{width:min(56%,300px);height:auto;opacity:.9}
@@ -2521,13 +2523,21 @@ const upd=()=>{raf=0;const r=roy.getBoundingClientRect(),h=innerHeight;if(r.top>
 addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(upd)},{passive:true});upd();
 const as=[...roy.querySelectorAll('.wk-tv-screen a')],cap=roy.querySelector('.wk-tv-cap');if(as.length<2)return;
 let i=0,timer=0,seen=false;
-const show=n=>{as[i].classList.remove('is-on');as[i].tabIndex=-1;i=(n+as.length)%as.length;as[i].classList.add('is-on');as[i].tabIndex=0;cap.textContent=as[i].getAttribute('aria-label').replace(/をYouTubeで見る$/,'')};
-const loop=()=>{clearTimeout(timer);if(seen&&!document.hidden)timer=setTimeout(()=>{show(i+1);loop()},3600)};
-new IntersectionObserver(es=>{seen=es[0].isIntersecting;loop()}).observe(roy.querySelector('.wk-tv'));
+const put=n=>{as[i].classList.remove('is-on');as[i].tabIndex=-1;i=(n+as.length)%as.length;as[i].classList.add('is-on');as[i].tabIndex=0;cap.textContent=as[i].getAttribute('aria-label').replace(/をYouTubeで見る$/,'')};
+// 切り替えは展示室と同じ鶏のアニメで覆っている間に差し替える
+const scr0=roy.querySelector('.wk-tv-screen'),holder=document.createElement('div');holder.className='wk-tv-sting';holder.hidden=true;scr0.append(holder);
+let blob=null,busy=false;const getBlob=()=>blob||(blob=fetch('./media/stinger.webp').then(r=>r.ok?r.blob():null).catch(()=>null));
+const show=n=>{if(busy)return;if(reduce.matches){put(n);return}busy=true;
+  getBlob().then(bl=>{if(!bl){put(n);busy=false;return}
+    const url=URL.createObjectURL(bl),img=new Image();img.src=url;
+    (img.decode?img.decode():Promise.resolve()).catch(()=>{}).then(()=>{holder.replaceChildren(img);holder.hidden=false;
+      setTimeout(()=>put(n),1300);setTimeout(()=>{holder.hidden=true;holder.replaceChildren();URL.revokeObjectURL(url);busy=false;loop()},2700)})})};
+const loop=()=>{clearTimeout(timer);if(seen&&!document.hidden&&!busy)timer=setTimeout(()=>show(i+1),3800)};
+new IntersectionObserver(es=>{seen=es[0].isIntersecting;if(seen)getBlob();loop()}).observe(roy.querySelector('.wk-tv'));
 document.addEventListener('visibilitychange',loop);
 let sx=null;const scr=roy.querySelector('.wk-tv-screen');
 scr.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});
-scr.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)>40){show(i+(dx<0?1:-1));loop()}},{passive:true});})();
+scr.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)>40){clearTimeout(timer);show(i+(dx<0?1:-1))}},{passive:true});})();
 </script>
 </body>
 </html>
