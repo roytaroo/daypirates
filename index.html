@@ -6,12 +6,22 @@
 <meta name="theme-color" content="#0b0b0d">
 <title>DAYPIRATES — Works of ROY</title>
 <style>html,body{margin:0;background:#0b0b0d}
-  #dp-load{position:fixed;inset:0;z-index:100;background:#040507;transition:opacity .9s ease,visibility .9s}
-  #dp-load.is-done{opacity:0;visibility:hidden}
-  #dp-load canvas{position:absolute;inset:0;width:100%;height:100%}
-  #dp-load .lg{position:absolute;left:50%;top:50%;width:clamp(96px,22vw,150px);height:auto;transform:translate(-50%,-50%) scale(.92);opacity:0;filter:blur(6px);transition:opacity 1.1s ease,transform 1.4s cubic-bezier(.2,.8,.2,1),filter 1.1s ease}
-  #dp-load.is-lg .lg{opacity:1;transform:translate(-50%,-50%);filter:none}
-  #dp-load.is-out .lg{opacity:0;transform:translate(-50%,-50%) scale(1.08);transition-duration:.6s}
+  #dp-load{position:fixed;inset:0;z-index:100;--p:0;pointer-events:none}
+  #dp-load::before{content:"";position:absolute;inset:0;background:radial-gradient(90% 70% at 50% 50%,#0c0a14 0,#040507 70%);transition:opacity .8s ease .15s}
+  #dp-load.is-fly::before{opacity:0}
+  #dp-load.is-done{visibility:hidden}
+  #dp-load .lw{position:absolute;left:50%;top:50%;width:clamp(250px,72vw,520px);aspect-ratio:1200/399;transform:translate(-50%,-50%);transform-origin:0 0;will-change:transform}
+  #dp-load .lw img{position:absolute;inset:0;width:100%;height:100%;display:block}
+  #dp-load .lb{opacity:.1;filter:grayscale(1) brightness(1.6)}
+  #dp-load .lf{clip-path:inset(0 calc((1 - var(--p)) * 100%) 0 0);filter:drop-shadow(0 0 18px #e8c27a40)}
+  #dp-load .sh{position:absolute;inset:0;-webkit-mask:url(./media/daypirates.webp) center/100% 100% no-repeat;mask:url(./media/daypirates.webp) center/100% 100% no-repeat;
+    background:linear-gradient(105deg,transparent 35%,#fff 50%,transparent 65%) 150% 0/250% 100% no-repeat;opacity:0}
+  #dp-load.is-full .sh{animation:dp-shine .9s cubic-bezier(.3,.6,.3,1) forwards}
+  @keyframes dp-shine{0%{opacity:.9;background-position:150% 0}100%{opacity:.9;background-position:-60% 0}}
+  #dp-load .ln{position:absolute;left:50%;top:calc(50% + clamp(250px,72vw,520px) / 6 + 36px);width:clamp(120px,30vw,200px);height:1px;transform:translateX(-50%);background:#ffffff14;overflow:hidden;transition:opacity .4s}
+  #dp-load .ln::after{content:"";position:absolute;inset:0;background:#e8cfa0;transform-origin:0 50%;transform:scaleX(var(--p))}
+  #dp-load.is-full .ln{opacity:0}
+  html.dp-loading #dp-ring .dr-logo{opacity:0!important}
   /* Adobe Fonts(本番のみ読み込まれる)。読めない環境では Archivo / Zen Kaku のまま */
   .wf-active #mg-tour .mg-room-title,.wf-active #mg-tour .mg-plate h2,.wf-active .wk-work h3,.wf-active .wk-top h2{font-stretch:normal;letter-spacing:-.005em}
   .wf-active .wk-top h2{font-family:"source-han-sans-cjk-ja","Zen Kaku Gothic New",sans-serif}
@@ -26,7 +36,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=M+PLUS+1+Code:wght@400;500&family=JetBrains+Mono:wght@400..700&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">
 </head>
 <body>
-<div id="dp-load" aria-hidden="true"><canvas></canvas><img class="lg" src="./media/daypirates.webp" alt=""></div>
+<div id="dp-load" aria-hidden="true"><div class="lw"><img class="lb" src="./media/daypirates.webp" alt=""><img class="lf" src="./media/daypirates.webp" alt=""><i class="sh"></i></div><i class="ln"></i></div>
 <div class="dp-wipe" aria-hidden="true"><img src="./media/daypirates.webp" alt=""></div>
 <!-- museum-start -->
 <main>
@@ -119,39 +129,30 @@
 
 </main>
 <script>
-/* 読み込み画面: 粒子の輪が読み込みに合わせて閉じ、閉じたら外へ広がってトップの銀河になる */
+/* 読み込み画面: ロゴが左から金色に満ちていき、光が走ったら、そのままトップのロゴの位置へ飛んで収まる */
 (()=>{
-  const box=document.getElementById("dp-load"), cv=box.querySelector("canvas"), x=cv.getContext("2d");
+  const box=document.getElementById("dp-load"), lw=box.querySelector(".lw"), root=document.documentElement;
+  root.classList.add("dp-loading");
   const reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
-  const t0=performance.now(), minT=reduce?200:1700, maxT=4500;
-  let loaded=document.readyState==="complete", W=0, H=0, dpr=Math.min(2,devicePixelRatio||1), shown=0, done=0;
+  const t0=performance.now(), minT=reduce?200:1400, maxT=4500;
+  let loaded=document.readyState==="complete", shown=0, full=0;
   addEventListener("load",()=>{loaded=true});
-  function size(){W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0)}
-  size();addEventListener("resize",size);
-  const N=innerWidth<700?520:900, P=[];
-  for(let i=0;i<N;i++){const a=i/N*Math.PI*2;P.push({a,j:(Math.random()-.5),s:Math.random(),v:.6+Math.random()*.8,o:Math.random()*6.28,
-    sx:(Math.random()-.5)*2,sy:(Math.random()-.5)*2})}
+  const finish=()=>{root.classList.remove("dp-loading");box.classList.add("is-done");setTimeout(()=>box.remove(),100)};
+  function fly(){
+    box.classList.add("is-fly");
+    const to=document.querySelector("#dp-ring .dr-logo"), a=lw.getBoundingClientRect(), b=to&&to.getBoundingClientRect();
+    if(reduce||!b||b.bottom<0||b.top>innerHeight||!b.width){lw.style.transition="opacity .6s";lw.style.opacity=0;setTimeout(finish,700);return}
+    const s=b.width/a.width;
+    lw.style.transition="transform .9s cubic-bezier(.7,0,.2,1)";
+    lw.style.transform="translate("+(b.left-a.left-a.width/2)+"px,"+(b.top-a.top-a.height/2)+"px) scale("+s+")";
+    lw.addEventListener("transitionend",finish,{once:true});setTimeout(finish,1300);
+  }
   function tick(now){
-    const t=now-t0, real=loaded?1:Math.min(.9,t/maxT*1.5), target=Math.min(real,t/minT);
-    shown+=(target-shown)*.08;
-    const R=Math.min(W,H)*.2+34, cx=W/2, cy=H/2;
-    x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,W,H);x.globalCompositeOperation="lighter";
-    const out=done?Math.min(1,(now-done)/900):0, eo=1-Math.pow(1-out,3);
-    for(const p of P){
-      // 輪の上に並ぶ前は散らばっていて、読み込みが進んだ角度まで輪に集まる
-      const reach=p.a/(Math.PI*2), on=Math.max(0,Math.min(1,(shown-reach)*6+.0)), f=1-Math.pow(1-on,3);
-      const a=p.a-Math.PI/2+t*.00012*p.v, rr=R*(1+p.j*.08*(1-f*.6))*(1+eo*(2.4+p.s*2.5));
-      const hx=cx+Math.cos(a)*rr, hy=cy+Math.sin(a)*rr, fx=cx+p.sx*W*.55, fy=cy+p.sy*H*.55;
-      const px=fx+(hx-fx)*f, py=fy+(hy-fy)*f;
-      const tw=.6+.4*Math.sin(t*.003*p.v+p.o), al=(.12+.75*f)*tw*(1-eo);
-      x.fillStyle="rgba("+(f>.5?"232,206,160":"170,175,230")+","+al.toFixed(3)+")";
-      const z=(p.s>.93?2:1.1)*(1+f*.3);x.fillRect(px-z/2,py-z/2,z,z);
-    }
-    // 進み具合の細い線(輪の内側)
-    if(!done){x.globalCompositeOperation="source-over";x.strokeStyle="rgba(232,206,160,.55)";x.lineWidth=1;x.beginPath();x.arc(cx,cy,R-10,-Math.PI/2,-Math.PI/2+Math.PI*2*shown);x.stroke()}
-    if(shown>.6)box.classList.add("is-lg");
-    if(!done&&((shown>.985&&loaded&&t>minT)||t>maxT+800)){done=now;box.classList.add("is-out");setTimeout(()=>box.classList.add("is-done"),350);setTimeout(()=>box.remove(),1300)}
-    if(!done||now-done<1300)requestAnimationFrame(tick);
+    const t=now-t0, real=loaded?1:Math.min(.92,t/maxT*1.4), target=Math.min(real,t/minT);
+    shown+=(target-shown)*.15;
+    box.style.setProperty("--p",shown>.995?1:shown.toFixed(4));
+    if(!full&&((shown>.995&&loaded&&t>minT)||t>maxT+600)){full=now;box.style.setProperty("--p",1);box.classList.add("is-full");setTimeout(fly,reduce?0:700);return}
+    requestAnimationFrame(tick);
   }
   requestAnimationFrame(tick);
 })();
@@ -1003,6 +1004,13 @@ figure.dev .scr img,#dp-view .dv-fig.dev .scr img,.wk-track figure.dev .scr img,
 #mg-tour .mg-sticky>.dr-orbit{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none}
 #mg-tour .mg-corridor,#mg-tour .mg-sky,#mg-tour .mg-haze{opacity:0!important}
 #mg-tour .mg-sticky{background:radial-gradient(120% 80% at 50% 46%,#0d0b16 0,#040507 70%)}
+/* 枚数の点: 右上の矢印はやめて、点を大きく押しやすく */
+.wk-nav{display:none!important}
+#dp-view .dv-dots,.wk-dots{gap:4px}
+#dp-view .dv-dots button,.wk-dots button{width:32px;height:32px}
+#dp-view .dv-dots button::before,.wk-dots button::before{width:9px;height:9px;transition:width .3s cubic-bezier(.2,.8,.2,1),background .25s,border-radius .3s}
+#dp-view .dv-dots button.is-on::before,.wk-dots button.is-on::before{width:24px;border-radius:9px;transform:none}
+@media (hover:hover){#dp-view .dv-dots button:hover::before,.wk-dots button:hover::before{background:#ffffff80}#dp-view .dv-dots button.is-on:hover::before,.wk-dots button.is-on:hover::before{background:#f4ede0}}
 </style>
 <script type="application/json" id="mg-library">{"rooms":[[{"src":"./media/bowflit-icon.webp","cap":"BOWFLIT","style":"logo","url":"","w":512,"h":512},{"src":"./media/bowflit-1.webp","cap":"公式サイト","style":"screen","url":"","w":1600,"h":907},{"src":"./media/bowflit-2.webp","cap":"ユニーク紹介 · SPLASH","style":"screen","url":"","w":1600,"h":907},{"src":"./media/bowflit-3.webp","cap":"WIDOW の能力とストーリー","style":"screen","url":"","w":1600,"h":907},{"src":"./media/bowflit-4.webp","cap":"キャラクター図鑑","style":"screen","url":"","w":1600,"h":907},{"src":"./media/bowflit-5.webp","cap":"バッジ一覧","style":"screen","url":"","w":1600,"h":908}],[{"src":"./media/flashpass-icon.webp","cap":"FLASHPASS","style":"logo","url":"","w":512,"h":512},{"src":"./media/room-1-2.webp","cap":"ホームと次の課題","style":"phone","url":"","w":720,"h":1561},{"src":"./media/room-1-3.webp","cap":"集中タイマー","style":"phone","url":"","w":720,"h":1561},{"src":"./media/room-1-4.webp","cap":"英単語で戦う探索","style":"phone","url":"","w":720,"h":1561},{"src":"./media/room-1-5.webp","cap":"毎日の勉強時間の記録","style":"phone","url":"","w":720,"h":1561}],[{"src":"./media/mayonavi-icon.webp","cap":"まよナビ","style":"logo","url":"","w":560,"h":549},{"src":"./media/mayonavi-1.webp","cap":"トップ","style":"phone","url":"","w":640,"h":1387},{"src":"./media/mayonavi-2.webp","cap":"ボス一覧","style":"phone","url":"","w":640,"h":1387},{"src":"./media/mayonavi-3.webp","cap":"モンスター詳細","style":"phone","url":"","w":640,"h":1387},{"src":"./media/mayonavi-4.webp","cap":"モンスター一覧","style":"phone","url":"","w":640,"h":1387},{"src":"./media/mayonavi-5.webp","cap":"エリアマップ","style":"phone","url":"","w":640,"h":1387},{"src":"./media/mayonavi-6.webp","cap":"料理","style":"phone","url":"","w":640,"h":1387}],[{"src":"./media/room-8-1.webp","cap":"えげつないバケモンが執着してくるゲーム","style":"video","url":"https://www.youtube.com/watch?v=nzSnmV1PZWQ","w":1200,"h":675},{"src":"./media/room-8-2.webp","cap":"ワガママ女の機嫌を取ろう！","style":"video","url":"https://www.youtube.com/watch?v=dhXs3yYp8zw","w":1200,"h":675},{"src":"./media/room-8-3.webp","cap":"みーんな逆張り","style":"video","url":"https://www.youtube.com/watch?v=NvmpdORaaFA","w":1200,"h":675},{"src":"./media/room-8-4.webp","cap":"あなたとは分かり合えません 【コードネーム】","style":"video","url":"https://www.youtube.com/watch?v=OZa89abChM4","w":1200,"h":675}],[{"src":"./media/room-9-1.webp","cap":"ROY","style":"logo","url":"","w":1000,"h":1000}]],"sting":"./media/stinger-once.webp"}</script>
 <script>
