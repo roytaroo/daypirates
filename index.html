@@ -64,6 +64,7 @@
   <div class="mg-light" aria-hidden="true"></div>
   <div class="mg-frame">
     <div class="mg-piece"><img alt=""></div>
+    <div class="mg-stinger" aria-hidden="true" hidden></div>
   </div>
   <figcaption class="mg-plate"><div class="mg-meta"><small>ROY · ゲーム実況</small><div class="mg-pager"><button type="button" data-by="-1" aria-label="前の画像">←</button><output></output><button type="button" data-by="1" aria-label="次の画像">→</button></div></div>
   <div class="mg-plate-head"><h2 id="room-4">YouTube</h2></div>
@@ -570,13 +571,13 @@ html{scrollbar-gutter:stable}
 @media (hover:hover){.wk-link:not(.is-sub):hover{opacity:.82}.wk-link.is-sub:hover{text-decoration-color:currentColor}}
 
 /* 画面: 薄い台の上に1枚ずつ。1つの作品の中は同じ高さ */
-.wk-shots{margin-top:clamp(28px,4vw,44px);--h:clamp(260px,72vw,420px);--pad:clamp(18px,3vw,28px)}
-.wk-shots:has(.is-phone){--h:clamp(400px,118vw,540px)}
+.wk-shots{margin-top:clamp(28px,4vw,44px);--h:clamp(220px,62vw,380px);--pad:0px}
+.wk-shots:has(.is-phone){--h:clamp(360px,100vw,480px)}
 .wk-track{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;cursor:grab;
   margin-inline:calc(50% - 50vw + var(--sbw,0px) / 2);padding-inline:max(20px,calc(50vw - 560px));scroll-padding-inline:max(20px,calc(50vw - 560px))}
 .wk-track::-webkit-scrollbar{display:none}
 .wk-track.is-drag{cursor:grabbing;scroll-snap-type:none}
-.wk-plate{flex:none;scroll-snap-align:start;height:var(--h);padding:var(--pad);border-radius:20px;background:var(--card);display:grid;place-items:center;box-sizing:border-box}
+.wk-plate{flex:none;scroll-snap-align:start;height:var(--h);padding:0;background:none;display:grid;place-items:center;box-sizing:border-box}
 .wk-track figure{margin:0;box-sizing:border-box}
 .wk-track img{display:block;width:100%;height:100%;user-select:none;-webkit-user-drag:none;pointer-events:none}
 .wk-plate figure:not(.is-phone){height:calc(var(--h) - var(--pad) * 2);width:auto;max-width:calc(100vw - 40px - var(--pad) * 2);aspect-ratio:var(--ar);border-radius:10px;overflow:hidden;
@@ -784,8 +785,9 @@ html{scrollbar-gutter:stable}
 #mg-tour#mg-tour .mg-corner{display:none}
 #mg-tour#mg-tour .mg-room-title{white-space:nowrap;word-break:keep-all;overflow:hidden;text-overflow:ellipsis;min-width:0}
 @media(max-width:660px){#mg-tour#mg-tour .mg-footer{grid-template-columns:minmax(0,1fr);row-gap:6px}#mg-tour#mg-tour .mg-room-title{font-size:26px;line-height:1.1}#mg-tour#mg-tour .mg-walk{justify-content:flex-end}}
+#mg-tour#mg-tour [aria-labelledby=room-5][data-style=logo] .mg-frame img{width:min(40vw,200px);height:auto}
 </style>
-<script type="application/json" id="mg-library">{"rooms":[[{"src":"./media/mark-bowflit.webp","cap":"BOWFLIT","style":"logo","url":"","w":432,"h":504},{"src":"./media/room-3-1.webp","cap":"タイトルバナー","style":"wide","url":"","w":1200,"h":675},{"src":"./media/room-3-2.webp","cap":"公式サイト","style":"screen","url":"","w":1200,"h":1001},{"src":"./media/room-3-3.webp","cap":"ユニーク紹介 · SPLASH","style":"screen","url":"","w":1200,"h":998},{"src":"./media/room-3-4.webp","cap":"キャラクター図鑑","style":"screen","url":"","w":1200,"h":1019},{"src":"./media/room-3-5.webp","cap":"WIDOW の能力とストーリー","style":"screen","url":"","w":1200,"h":1021},{"src":"./media/room-3-6.webp","cap":"4種類のキャラコン","style":"screen","url":"","w":1200,"h":1020},{"src":"./media/room-3-7.webp","cap":"動くマント","style":"screen","url":"","w":1200,"h":1018},{"src":"./media/room-3-8.webp","cap":"実績と熟練度バッジ","style":"screen","url":"","w":1200,"h":1019},{"src":"./media/room-3-9.webp","cap":"相性とテクニック","style":"screen","url":"","w":1200,"h":1020}],[{"src":"./media/flashpass-icon.webp","cap":"FLASHPASS","style":"logo","url":"","w":512,"h":512},{"src":"./media/room-1-2.webp","cap":"ホームと次の課題","style":"phone","url":"","w":720,"h":1561},{"src":"./media/room-1-3.webp","cap":"集中タイマー","style":"phone","url":"","w":720,"h":1561},{"src":"./media/room-1-4.webp","cap":"英単語で戦う探索","style":"phone","url":"","w":720,"h":1561},{"src":"./media/room-1-5.webp","cap":"毎日の勉強時間の記録","style":"phone","url":"","w":720,"h":1561}],[{"src":"./media/mayonavi-icon.webp","cap":"まよナビ","style":"logo","url":"","w":560,"h":549},{"src":"./media/mayonavi-1.webp","cap":"トップ","style":"phone","url":"","w":640,"h":1387},{"src":"./media/mayonavi-2.webp","cap":"ボス一覧","style":"phone","url":"","w":640,"h":1387},{"src":"./media/mayonavi-3.webp","cap":"モンスター詳細","style":"phone","url":"","w":640,"h":1387},{"src":"./media/mayonavi-4.webp","cap":"モンスター一覧","style":"phone","url":"","w":640,"h":1387},{"src":"./media/mayonavi-5.webp","cap":"エリアマップ","style":"phone","url":"","w":640,"h":1387},{"src":"./media/mayonavi-6.webp","cap":"料理","style":"phone","url":"","w":640,"h":1387}],[{"src":"./media/room-8-1.webp","cap":"えげつないバケモンが執着してくるゲーム","style":"video","url":"https://www.youtube.com/watch?v=nzSnmV1PZWQ","w":1200,"h":675},{"src":"./media/room-8-2.webp","cap":"ワガママ女の機嫌を取ろう！","style":"video","url":"https://www.youtube.com/watch?v=dhXs3yYp8zw","w":1200,"h":675},{"src":"./media/room-8-3.webp","cap":"みーんな逆張り","style":"video","url":"https://www.youtube.com/watch?v=NvmpdORaaFA","w":1200,"h":675},{"src":"./media/room-8-4.webp","cap":"あなたとは分かり合えません 【コードネーム】","style":"video","url":"https://www.youtube.com/watch?v=OZa89abChM4","w":1200,"h":675}],[{"src":"./media/room-9-1.webp","cap":"ROY","style":"particles","url":"","w":1000,"h":1000}]],"sting":"./media/stinger.webp"}</script>
+<script type="application/json" id="mg-library">{"rooms":[[{"src":"./media/mark-bowflit.webp","cap":"BOWFLIT","style":"logo","url":"","w":432,"h":504},{"src":"./media/room-3-1.webp","cap":"タイトルバナー","style":"wide","url":"","w":1200,"h":675},{"src":"./media/room-3-2.webp","cap":"公式サイト","style":"screen","url":"","w":1200,"h":1001},{"src":"./media/room-3-3.webp","cap":"ユニーク紹介 · SPLASH","style":"screen","url":"","w":1200,"h":998},{"src":"./media/room-3-4.webp","cap":"キャラクター図鑑","style":"screen","url":"","w":1200,"h":1019},{"src":"./media/room-3-5.webp","cap":"WIDOW の能力とストーリー","style":"screen","url":"","w":1200,"h":1021},{"src":"./media/room-3-6.webp","cap":"4種類のキャラコン","style":"screen","url":"","w":1200,"h":1020},{"src":"./media/room-3-7.webp","cap":"動くマント","style":"screen","url":"","w":1200,"h":1018},{"src":"./media/room-3-8.webp","cap":"実績と熟練度バッジ","style":"screen","url":"","w":1200,"h":1019},{"src":"./media/room-3-9.webp","cap":"相性とテクニック","style":"screen","url":"","w":1200,"h":1020}],[{"src":"./media/flashpass-icon.webp","cap":"FLASHPASS","style":"logo","url":"","w":512,"h":512},{"src":"./media/room-1-2.webp","cap":"ホームと次の課題","style":"phone","url":"","w":720,"h":1561},{"src":"./media/room-1-3.webp","cap":"集中タイマー","style":"phone","url":"","w":720,"h":1561},{"src":"./media/room-1-4.webp","cap":"英単語で戦う探索","style":"phone","url":"","w":720,"h":1561},{"src":"./media/room-1-5.webp","cap":"毎日の勉強時間の記録","style":"phone","url":"","w":720,"h":1561}],[{"src":"./media/mayonavi-icon.webp","cap":"まよナビ","style":"logo","url":"","w":560,"h":549},{"src":"./media/mayonavi-1.webp","cap":"トップ","style":"phone","url":"","w":640,"h":1387},{"src":"./media/mayonavi-2.webp","cap":"ボス一覧","style":"phone","url":"","w":640,"h":1387},{"src":"./media/mayonavi-3.webp","cap":"モンスター詳細","style":"phone","url":"","w":640,"h":1387},{"src":"./media/mayonavi-4.webp","cap":"モンスター一覧","style":"phone","url":"","w":640,"h":1387},{"src":"./media/mayonavi-5.webp","cap":"エリアマップ","style":"phone","url":"","w":640,"h":1387},{"src":"./media/mayonavi-6.webp","cap":"料理","style":"phone","url":"","w":640,"h":1387}],[{"src":"./media/room-8-1.webp","cap":"えげつないバケモンが執着してくるゲーム","style":"video","url":"https://www.youtube.com/watch?v=nzSnmV1PZWQ","w":1200,"h":675},{"src":"./media/room-8-2.webp","cap":"ワガママ女の機嫌を取ろう！","style":"video","url":"https://www.youtube.com/watch?v=dhXs3yYp8zw","w":1200,"h":675},{"src":"./media/room-8-3.webp","cap":"みーんな逆張り","style":"video","url":"https://www.youtube.com/watch?v=NvmpdORaaFA","w":1200,"h":675},{"src":"./media/room-8-4.webp","cap":"あなたとは分かり合えません 【コードネーム】","style":"video","url":"https://www.youtube.com/watch?v=OZa89abChM4","w":1200,"h":675}],[{"src":"./media/mark-twitch.svg","cap":"Twitch","style":"logo","url":"","w":240,"h":280}]],"sting":"./media/stinger.webp"}</script>
 <script>
 (() => {
   const tour = document.getElementById("mg-tour");
@@ -897,7 +899,7 @@ html{scrollbar-gutter:stable}
     roy.className="wk-card wk-rv";
     roy.id="w-roy";
     roy.setAttribute("aria-labelledby","wt-roy");
-    roy.innerHTML='<div class="wk-body"><div class="wk-head"><span class="wk-icon is-full"><img src="'+esc(library.rooms[4][0].src)+'" alt="" loading="lazy"></span><div><h3 id="wt-roy">ROY</h3><p class="wk-cat">ゲーム実況・配信</p></div></div>'
+    roy.innerHTML='<div class="wk-body"><div class="wk-head"><span class="wk-icon is-full"><img src="'+esc("./media/room-9-1.webp")+'" alt="" loading="lazy"></span><div><h3 id="wt-roy">ROY</h3><p class="wk-cat">ゲーム実況・配信</p></div></div>'
       +'<p class="wk-desc">ホラー実況から友達との対戦まで。動画はYouTube、生配信はTwitchで。</p>'
       +'<div class="wk-links">'+link("https://www.youtube.com/@roy_megami",'YouTubeを見る')+link("https://www.twitch.tv/roy_megami",'Twitch'," is-sub")+'</div></div>'
       +'<div class="wk-vids">'+vids.map(v=>'<a href="'+esc(v.url)+'" target="_blank" rel="noopener noreferrer" aria-label="'+esc(v.cap)+'をYouTubeで見る"><img src="'+esc(v.src)+'" alt="" loading="lazy"></a>').join("")+'</div>';
@@ -2017,6 +2019,10 @@ html{scrollbar-gutter:stable}
     syncRoom(pose.room);
     showExhibits(pose);
     showLamps(pose);
+    if(roomAtStop(cameraTarget)===youtubeRoom&&!playedEntrance&&Math.abs(cameraDistance-stopDistance(cameraTarget))<195&&!motion.matches){
+      playedEntrance=true;
+      playStinger();
+    }
     scene.style.setProperty("--bill",(-pose.look)+"deg");
     if(!moving&&pendingArrival)finishArrival(time);
     const horizon=43+(viewHeight<560?6:4)*(1-pose.welcome);
@@ -2151,7 +2157,8 @@ html{scrollbar-gutter:stable}
 
 
   const loupe=find('.mg-loupe'), scrollPhoto=find('.mg-photo-scroll');
-  let timer=0, stingerPlayback;
+  const stingerHolder=find('.mg-stinger');
+  let timer=0, stingerPlayback, stingerBlob, pendingYoutubePage=null, stingerReplay=0;
   function frameAt(i){return library.rooms[i][pages[i]]}
   const decoded=new Map();
   function load(src){
@@ -2183,7 +2190,14 @@ html{scrollbar-gutter:stable}
     timer=setTimeout(()=>turnPage(active-1,1),4500);
   }
   function turnPage(i,dir){
-    setPage(i,pages[i]+dir,true);
+    if(i===youtubeRoom-1&&!motion.matches){
+      // YouTubeの部屋はキャラクターのアニメーションで覆っている間に差し替える
+      const slides=library.rooms[i];
+      const next=((pendingYoutubePage??pages[i])+dir+slides.length)%slides.length;
+      pendingYoutubePage=next;
+      load(slides[next].src);
+      if(!stingerPlayback?.swapPending)playStinger();
+    }else setPage(i,pages[i]+dir,true);
     cycle();
   }
   function enlarge(natural){
@@ -2196,7 +2210,72 @@ html{scrollbar-gutter:stable}
     find('.mg-photo-tools span').hidden=library.rooms[room-1].length<2;
     scrollPhoto.scrollTop=0;scrollPhoto.scrollLeft=natural?(scrollPhoto.scrollWidth-scrollPhoto.clientWidth)/2:0;
   }
-  function stopStinger(){}
+  function stopStinger(){
+    if(stingerPlayback){
+      clearTimeout(stingerPlayback.swapTimer);
+      clearTimeout(stingerPlayback.finishTimer);
+      if(stingerPlayback.objectURL)URL.revokeObjectURL(stingerPlayback.objectURL);
+      stingerPlayback=null;
+    }
+    pendingYoutubePage=null;
+    stingerHolder.hidden=true;
+    stingerHolder.replaceChildren();
+  }
+  function playStinger(){
+    const nextPage=pendingYoutubePage;
+    stopStinger();
+    pendingYoutubePage=nextPage;
+    const clip={swapPending:true};
+    stingerPlayback=clip;
+
+    function swap(){
+      clip.swapPending=false;
+      const next=pendingYoutubePage;
+      pendingYoutubePage=null;
+      if(next!==null&&active===youtubeRoom)setPage(youtubeRoom-1,next,false);
+    }
+    function finish(){
+      if(stingerPlayback!==clip)return;
+      swap();
+      stopStinger();
+      cycle();
+    }
+    clip.finishTimer=setTimeout(finish,3500);
+
+    function show(source){
+      if(stingerPlayback!==clip)return;
+      const img=new Image();
+      stingerHolder.replaceChildren(img);
+      img.onload=()=>{
+        if(stingerPlayback!==clip)return;
+        clearTimeout(clip.finishTimer);
+        stingerHolder.hidden=false;
+        // Switch thumbnails while the original animation fully covers the frame.
+        clip.swapTimer=setTimeout(swap,1300);
+        clip.finishTimer=setTimeout(finish,2510);
+      };
+      img.onerror=finish;
+      img.src=source;
+    }
+
+    if(location.protocol==='file:'){
+      show(library.sting+'?play='+ ++stingerReplay);
+      return;
+    }
+    stingerBlob??=fetch(library.sting).then(response=>{
+      if(!response.ok)throw new Error("Stinger unavailable");
+      return response.blob();
+    }).catch(()=>{
+      stingerBlob=null;
+      return null;
+    });
+    stingerBlob.then(blob=>{
+      if(stingerPlayback!==clip)return;
+      if(!blob){finish();return}
+      clip.objectURL=URL.createObjectURL(blob);
+      show(clip.objectURL);
+    });
+  }
   function setupMedia(){
     // 各部屋の画像を先に読み込んでおく(1部屋目から順に、空き時間に)
     const idle=window.requestIdleCallback||(f=>setTimeout(f,600));
