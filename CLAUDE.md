@@ -105,7 +105,7 @@
 - `#dp-ring`: 作品アイコン5つ(BOWFLIT/FLASHPASS/まよナビ/YouTube/TWITCH=ROYの顔)を円に並べる。ドラッグで回り、慣性で正面に止まる。正面の説明は隠れている`.mg-mount`の文(`.mg-meta small`、`.mg-plate > p`)から取り、光の色は`--exhibit-light`。←→キー、横ホイールでも回る
 - 正面をタップ(または「見る」)→`#dp-view`(展示)。画面はスマホ枠/画面枠、YouTubeはCRT(`crt.webp`)の中で鶏(`stinger-once.webp`、1.3秒で切替・2.7秒で消す)+グッド/バッド(`dp-vote:<src>`)、TWITCHは顔+「配信を見る」。「← 戻る」で円に戻る。スワイプ・←→で送る
 - コードは`</body>`直前の最後の`<script>`、CSSは`</style>`直前の`#dp-ring`/`#dp-view`
-- (12/15修正) アイコンの後ろの四角い枠をやめた(タイルの背景・`-webkit-box-reflect`・`filter`を使わない。映り込みは`.refl`の複製)。ROYはピンク背景の`roy-pink.webp`。円の足元に粒子の軌道(`.dr-orbit`のcanvas、円と一緒に回り、正面の色に染まる)。ボタンは背景なしの文字だけ(`.dp-btn`も`.wk-link`も)
+- (12/15修正) アイコンの後ろの四角い枠をやめた(タイルの背景・`-webkit-box-reflect`・`filter`を使わない。映り込みは`.refl`の複製)。YouTubeのアイコンはROYの顔(ピンク背景の`roy-pink.webp`)。TWITCHはトップに載せない(4つ)。円の足元に粒子の軌道(`.dr-orbit`のcanvas、円と一緒に回り、正面の色に染まる)。ボタンは背景なしの文字だけ(`.dp-btn`も`.wk-link`も)
 - 展示の中: YouTube以外は横スクロール(`.dv-track`、1画面1枚)+下にスクロールバー(`.dv-bar`、押す・なぞるで移動)。全部に点(`.dv-dots`)。「次の動画へ」はYouTubeだけ
 - 作品一覧: スマホ画面は1画面に1枚、全部の下に点(`.wk-dots`、押せる)。「展示室で見る」は削除、フッターは「TOPへ戻る」
 - (12/15) スマホと画面の枠は、だいきが生成した画像 `media/frame-phone.webp`(409x773、画面は左11.49% 上6.21% 幅76.28% 高さ87.84%)と `media/frame-monitor.webp`(足なし997x648、画面は左2.91% 上5.71% 幅94.28% 高さ82.41%)。`figure.dev`の中に`.scr`(スクショ)+`.frm`(枠)。展示と作品一覧の両方で使う。YouTubeのCRTはそのまま
