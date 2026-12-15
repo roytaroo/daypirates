@@ -984,18 +984,18 @@ figure.dev,#dp-view .dv-fig.dev,.wk-track figure.dev{position:relative;margin:0;
 figure.dev::before,figure.dev::after,#dp-view .dv-fig.dev::after{display:none!important;content:none!important}
 figure.dev .scr{position:absolute;overflow:hidden;background:#000;display:block}
 figure.dev.is-phone .scr{left:11.49%;top:6.21%;width:76.28%;height:87.84%;border-radius:14.5%/6.7%}
-figure.dev.is-screen .scr{left:6.46%;top:8.46%;width:87.02%;height:64.47%;border-radius:.4%}
+figure.dev.is-screen .scr{left:2.91%;top:5.71%;width:94.28%;height:82.41%;border-radius:1.5%/2.6%}
 figure.dev .scr img,#dp-view .dv-fig.dev .scr img,.wk-track figure.dev .scr img{display:block;width:100%!important;height:100%!important;object-fit:cover;object-position:top;border-radius:0!important;box-shadow:none!important;aspect-ratio:auto!important;background:#000}
 figure.dev .frm,#dp-view .dv-fig.dev .frm,.wk-track figure.dev .frm{position:absolute;inset:0;display:block;width:100%!important;height:100%!important;pointer-events:none;border-radius:0!important;box-shadow:none!important;object-fit:fill;aspect-ratio:auto!important;background:none!important}
 .wk-plate figure.dev.is-phone{height:var(--h)!important;width:calc(var(--h) * 409 / 773)!important}
-.wk-plate figure.dev.is-screen{height:auto!important;width:min(calc(100vw - 40px),calc(var(--h) * 1548 / 1016))!important;max-width:none;aspect-ratio:1548/1016!important}
+.wk-plate figure.dev.is-screen{height:auto!important;width:min(calc(100vw - 40px),calc(var(--h) * 997 / 648))!important;max-width:none;aspect-ratio:997/648!important}
 /* 端末の枠は動かさず、中の画面だけ横に送る。画像は切り抜かず全体を見せる */
 figure.dev .scr img,#dp-view .dv-fig.dev .scr img,.wk-track figure.dev .scr img,.wk-shots.is-dev .wk-plate img,#dp-view .dv-slide img{display:block;width:100%!important;height:100%!important;object-fit:contain!important;object-position:center!important;background:#000;border-radius:0!important;box-shadow:none!important;aspect-ratio:auto!important;pointer-events:none;user-select:none;-webkit-user-drag:none}
 #dp-view .dv-fig.dev .dv-track{position:absolute;inset:0}
 #dp-view .dv-fig.dev{transform:none}
 .wk-shots.is-dev{display:grid;justify-items:center}
 .wk-shots.is-dev figure.dev{height:var(--h);width:calc(var(--h) * 409 / 773)}
-.wk-shots.is-dev.is-screen figure.dev{height:auto;width:min(calc(100vw - 40px),calc(var(--h) * 1548 / 1016),1100px);aspect-ratio:1548/1016}
+.wk-shots.is-dev.is-screen figure.dev{height:auto;width:min(calc(100vw - 40px),calc(var(--h) * 997 / 648),1100px);aspect-ratio:997/648}
 .wk-shots.is-dev .wk-track{position:absolute;inset:0;margin:0!important;padding:0!important;gap:0!important;scroll-padding:0!important;height:100%}
 .wk-shots.is-dev .wk-plate{flex:0 0 100%!important;width:100%!important;height:100%!important;scroll-snap-align:center;scroll-snap-stop:always;display:block}
 .wk-shots.is-dev .wk-nav{right:0}
@@ -2758,7 +2758,7 @@ function size(fig,s,sw,sh){sw=(sw||vstage.clientWidth)-40;sh=(sh||vstage.clientH
   if(s.style==='phone'){const ar=409/773;h=Math.min(sh,760);w=h*ar;if(w>sw){w=sw;h=w/ar}}
   else if(s.style==='video'){w=Math.min(sw,sh*1349/1166,760);h=w*1166/1349}
   else if(s.style==='solo'){h=Math.min(sh,sw,520);w=h}
-  else{const ar=1548/1016;w=Math.min(sw,sh*ar,1200);h=w/ar}
+  else{const ar=997/648;w=Math.min(sw,sh*ar,1200);h=w/ar}
   fig.style.width=Math.round(w)+'px';fig.style.height=Math.round(h)+'px';fig.style.setProperty('--w',Math.round(w)+'px')}
 const vbar=view.querySelector('.dv-bar'),vthumb=vbar.querySelector('i'),vdots=view.querySelector('.dv-dots'),vcap=view.querySelector('.dv-cap');
 let track=null;
