@@ -745,8 +745,10 @@ html{scrollbar-gutter:stable}
 /* スマホの画面はスマホの形に入れる */
 
 /* ===== スマホの枠: 大きさに比例した太さ・角丸・島・ボタン(作品一覧と展示で共通) ===== */
-.wk-track figure.is-phone{--pw:min(calc(var(--h) * var(--r)),calc(100vw - 80px))}
-#mg-tour .mg-mount[data-style=phone]{--ph:min(calc(var(--height) * .50),calc(var(--height) - 332px));--pw:calc(var(--ph) * .462 + var(--ph) * .04)}
+.wk-track figure.is-phone{--pw:200px;aspect-ratio:auto;height:auto}
+.wk-track figure.is-phone img{height:auto;aspect-ratio:var(--ar)}
+#mg-tour .mg-mount[data-style=phone]{--ph:min(calc(var(--height) * .50),calc(var(--height) - 332px))}
+#mg-tour .mg-mount[data-style=phone] .mg-frame{--pw:200px}
 @container (max-width:540px){#mg-tour .mg-mount[data-style=phone]{--ph:min(calc(var(--height) * .43),calc(var(--height) - 360px))}}
 #mg-tour#mg-tour .mg-mount[data-style=phone] .mg-frame img{height:var(--ph);max-height:none;width:auto}
 .wk-track figure.is-phone,#mg-tour#mg-tour .mg-mount[data-style=phone] .mg-frame{
@@ -860,7 +862,7 @@ html{scrollbar-gutter:stable}
       sec.setAttribute("aria-labelledby","wt-"+w.id);
       const links=d.links.map((a,i)=>link(a.href,esc(a.textContent.replace(/\s*↗\s*$/,""))+' <span aria-hidden="true">↗</span>',i?" is-sub":"")).join("")
         +(room?link("#mg-tour",'展示室で見る <span aria-hidden="true">↑</span>'," is-sub",' data-visit="'+room+'"'):"");
-      const fig=s=>'<figure class="is-'+s.style+'" style="--ar:'+(s.w?s.w+'/'+s.h:s.style==="screen"?w.ar:s.style==="phone"?"9/19.5":"16/9")+';--r:'+(s.w?s.w/s.h:s.style==="phone"?9/19.5:16/9).toFixed(4)+'"><img src="'+esc(s.src)+'" alt="'+esc(s.cap)+'" loading="lazy" decoding="async" draggable="false"></figure>';
+      const fig=s=>'<figure class="is-'+s.style+'" style="--ar:'+(s.w?s.w+'/'+s.h:s.style==="screen"?w.ar:s.style==="phone"?"9/19.5":"16/9")+';--r:'+(s.w?s.w/s.h:s.style==="phone"?9/19.5:16/9).toFixed(4)+'"><img src="'+esc(s.src)+'" alt="'+esc(s.cap)+'"'+(s.w?' width="'+s.w+'" height="'+s.h+'"':'')+' loading="lazy" decoding="async" draggable="false"></figure>';
       sec.innerHTML='<div class="wk-body"><div class="wk-head"><span class="wk-icon'+(w.full?" is-full":"")+'"><img src="./media/'+w.icon+'" alt="" loading="lazy"></span>'
         +'<div><p class="wk-cat">'+esc(d.cat)+'</p><h3 id="wt-'+w.id+'"'+(/^[\x00-\x7f]+$/.test(name)?'':' class="is-jp"')+'>'+esc(name)+'</h3></div></div>'
         +'<p class="wk-desc">'+esc(d.desc)+'</p>'+(links?'<div class="wk-links">'+links+'</div>':'')+'</div>'
@@ -2286,5 +2288,16 @@ html{scrollbar-gutter:stable}
 })();
 </script>
 <!-- museum-end -->
+
+<script>
+/* スマホ枠: 実際の幅(px)を --pw に入れる。Safariでも同じ見た目にするため計算はJSで */
+(()=>{
+  const set=el=>{const img=el.querySelector('img');const w=el.matches('figure')?el.offsetWidth:(img?img.offsetWidth:0)*1.09;if(w)el.style.setProperty('--pw',Math.round(w)+'px')};
+  const ro=new ResizeObserver(es=>es.forEach(e=>set(e.target.closest('figure.is-phone,.mg-frame'))));
+  const watch=()=>{document.querySelectorAll('.wk-track figure.is-phone').forEach(f=>{ro.observe(f);set(f)});
+    document.querySelectorAll('#mg-tour .mg-frame img').forEach(i=>{ro.observe(i);i.addEventListener('load',()=>set(i.closest('.mg-frame')))})};
+  watch();
+})();
+</script>
 </body>
 </html>
