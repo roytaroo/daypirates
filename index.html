@@ -88,7 +88,7 @@
     <i class="mg-corner c1" aria-hidden="true"></i><i class="mg-corner c2" aria-hidden="true"></i><i class="mg-corner c3" aria-hidden="true"></i><i class="mg-corner c4" aria-hidden="true"></i>
     <header class="mg-hud">
       <div class="mg-brand">DAYPIRATES</div>
-      <nav aria-label="メニュー"><button type="button" data-open="index" aria-haspopup="dialog">館内マップ</button><button type="button" data-open="contact" aria-haspopup="dialog">Contact</button></nav>
+      <nav aria-label="メニュー"><button type="button" data-open="index" aria-haspopup="dialog">館内マップ</button><button type="button" data-open="contact" aria-haspopup="dialog">SNS</button></nav>
     </header>
     <section class="mg-intro" aria-label="入口ホール">
       <h1><img src="./media/daypirates.webp" width="1400" height="467" alt="DAYPIRATES" fetchpriority="high"></h1>
@@ -108,8 +108,8 @@
       <nav class="mg-route" aria-label="館内ルート"><img class="mg-route-logo" src="./media/daypirates.webp" alt="" aria-hidden="true"><svg aria-hidden="true"><path class="mg-track"/><path class="mg-track-line"/></svg></nav>
     </dialog>
     <dialog data-panel="contact" aria-labelledby="mg-contact-heading">
-      <div class="mg-dialog-head"><h2 id="mg-contact-heading">Contact</h2><button type="button" data-close>閉じる</button></div>
-      <p>ROY</p><div class="mg-channels"><a href="https://www.youtube.com/@roy_megami" target="_blank" rel="noopener noreferrer"><img src="./media/youtube.webp" alt="" width="64" height="64">YouTube</a><a href="https://www.twitch.tv/roy_megami" target="_blank" rel="noopener noreferrer"><img src="./media/twitch.webp" alt="" width="64" height="64">Twitch</a></div>
+      <div class="mg-dialog-head"><h2 id="mg-contact-heading">SNS</h2><button type="button" data-close>閉じる</button></div>
+      <div class="dp-sns"><a href="https://www.youtube.com/@roy_megami" target="_blank" rel="noopener noreferrer"><b>YouTube</b><span>@roy_megami</span><i aria-hidden="true">↗</i></a><a href="https://x.com/roy_megami" target="_blank" rel="noopener noreferrer"><b>X</b><span>@roy_megami</span><i aria-hidden="true">↗</i></a><a href="https://www.twitch.tv/roy_megami" target="_blank" rel="noopener noreferrer"><b>Twitch</b><span>roy_megami</span><i aria-hidden="true">↗</i></a><a href="https://note.com/roy_megami" target="_blank" rel="noopener noreferrer"><b>note</b><span>roy_megami</span><i aria-hidden="true">↗</i></a><a href="https://discord.gg/8GnWBd3QT" target="_blank" rel="noopener noreferrer"><b>Discord</b><span>サーバーに参加</span><i aria-hidden="true">↗</i></a><a href="mailto:roy.megami@gmail.com"><b>Mail</b><span>roy.megami@gmail.com</span><i aria-hidden="true">→</i></a></div>
     </dialog>
   </div>
 </section>
@@ -1011,6 +1011,15 @@ figure.dev .scr img,#dp-view .dv-fig.dev .scr img,.wk-track figure.dev .scr img,
 #dp-view .dv-dots button::before,.wk-dots button::before{width:9px;height:9px;transition:width .3s cubic-bezier(.2,.8,.2,1),background .25s,border-radius .3s}
 #dp-view .dv-dots button.is-on::before,.wk-dots button.is-on::before{width:24px;border-radius:9px;transform:none}
 @media (hover:hover){#dp-view .dv-dots button:hover::before,.wk-dots button:hover::before{background:#ffffff80}#dp-view .dv-dots button.is-on:hover::before,.wk-dots button.is-on:hover::before{background:#f4ede0}}
+/* SNS(旧Contact) */
+#mg-tour .dp-sns{display:grid;margin-top:4px;border-top:1px solid #ffffff17}
+#mg-tour .dp-sns a{display:grid;grid-template-columns:auto 1fr auto;align-items:baseline;gap:14px;padding:16px 2px;border-bottom:1px solid #ffffff17;color:#f4ede0;text-decoration:none}
+#mg-tour .dp-sns b{font:600 18px/1.2 "General Sans","Archivo",sans-serif;letter-spacing:-.01em}
+#mg-tour .dp-sns span{font:500 13px/1.2 var(--font);color:#8f8b84;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#mg-tour .dp-sns i{font-style:normal;color:#8f8b84;transition:transform .25s,color .25s}
+@media (hover:hover){#mg-tour .dp-sns a:hover i{color:#f4ede0;transform:translate(2px,-2px)}}
+#mg-tour dialog[data-panel=contact]{border:1px solid #ffffff1f!important;border-radius:16px;background:#111113!important;box-shadow:0 30px 80px -20px #000}
+#mg-tour dialog [data-close]:focus{outline:none}#mg-tour dialog [data-close]:focus-visible{outline:1px solid #f4ede080;outline-offset:4px}
 </style>
 <script type="application/json" id="mg-library">{"rooms":[[{"src":"./media/bowflit-icon.webp","cap":"BOWFLIT","style":"logo","url":"","w":512,"h":512},{"src":"./media/bowflit-1.webp","cap":"公式サイト","style":"screen","url":"","w":1600,"h":907},{"src":"./media/bowflit-2.webp","cap":"ユニーク紹介 · SPLASH","style":"screen","url":"","w":1600,"h":907},{"src":"./media/bowflit-3.webp","cap":"WIDOW の能力とストーリー","style":"screen","url":"","w":1600,"h":907},{"src":"./media/bowflit-4.webp","cap":"キャラクター図鑑","style":"screen","url":"","w":1600,"h":907},{"src":"./media/bowflit-5.webp","cap":"バッジ一覧","style":"screen","url":"","w":1600,"h":908}],[{"src":"./media/flashpass-icon.webp","cap":"FLASHPASS","style":"logo","url":"","w":512,"h":512},{"src":"./media/room-1-2.webp","cap":"ホームと次の課題","style":"phone","url":"","w":720,"h":1561},{"src":"./media/room-1-3.webp","cap":"集中タイマー","style":"phone","url":"","w":720,"h":1561},{"src":"./media/room-1-4.webp","cap":"英単語で戦う探索","style":"phone","url":"","w":720,"h":1561},{"src":"./media/room-1-5.webp","cap":"毎日の勉強時間の記録","style":"phone","url":"","w":720,"h":1561}],[{"src":"./media/mayonavi-icon.webp","cap":"まよナビ","style":"logo","url":"","w":560,"h":549},{"src":"./media/mayonavi-1.webp","cap":"トップ","style":"phone","url":"","w":640,"h":1387},{"src":"./media/mayonavi-2.webp","cap":"ボス一覧","style":"phone","url":"","w":640,"h":1387},{"src":"./media/mayonavi-3.webp","cap":"モンスター詳細","style":"phone","url":"","w":640,"h":1387},{"src":"./media/mayonavi-4.webp","cap":"モンスター一覧","style":"phone","url":"","w":640,"h":1387},{"src":"./media/mayonavi-5.webp","cap":"エリアマップ","style":"phone","url":"","w":640,"h":1387},{"src":"./media/mayonavi-6.webp","cap":"料理","style":"phone","url":"","w":640,"h":1387}],[{"src":"./media/room-8-1.webp","cap":"えげつないバケモンが執着してくるゲーム","style":"video","url":"https://www.youtube.com/watch?v=nzSnmV1PZWQ","w":1200,"h":675},{"src":"./media/room-8-2.webp","cap":"ワガママ女の機嫌を取ろう！","style":"video","url":"https://www.youtube.com/watch?v=dhXs3yYp8zw","w":1200,"h":675},{"src":"./media/room-8-3.webp","cap":"みーんな逆張り","style":"video","url":"https://www.youtube.com/watch?v=NvmpdORaaFA","w":1200,"h":675},{"src":"./media/room-8-4.webp","cap":"あなたとは分かり合えません 【コードネーム】","style":"video","url":"https://www.youtube.com/watch?v=OZa89abChM4","w":1200,"h":675}],[{"src":"./media/room-9-1.webp","cap":"ROY","style":"logo","url":"","w":1000,"h":1000}]],"sting":"./media/stinger-once.webp"}</script>
 <script>
