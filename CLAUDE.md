@@ -66,3 +66,7 @@
 - FLASHPASSの横長バナー(room-1-1)は削除。まよナビの画像は `media/mayonavi-1..6.webp`(スマホのスクショ、style:phone)
 - style:phone は展示でも作品一覧でも**スマホの形の枠**に入れる
 - library の各画像に `w`/`h` を入れた。作品一覧はこの比率で表示(見切れない)。最後の画像からさらにスワイプ/ドラッグで最初に戻る
+
+## 2026-12-15
+- 作品一覧からASTER Iを削除。まよナビのアイコンは `media/mayonavi-icon.webp`(透過、full:true)
+- 作品一覧の横スクロールは横長バナー(style:wide)を出さない(他に画像がある時)。横長の画面(style:screen)はスマホ枠と同じ質感のモニター枠
