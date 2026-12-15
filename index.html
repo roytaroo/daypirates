@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#101211">
+<meta name="theme-color" content="#0b0b0d">
 <title>DAYPIRATES — Works of ROY</title>
-<style>html,body{margin:0;background:#101211}
+<style>html,body{margin:0;background:#0b0b0d}
   #dp-load{position:fixed;inset:0;z-index:100;background:#040507;color:#e9dfcd;transition:opacity .7s ease,visibility .7s;font:500 11px/1 "JetBrains Mono","M PLUS 1 Code",monospace;letter-spacing:.16em}
   #dp-load.is-done{opacity:0;visibility:hidden}
   #dp-load canvas{position:absolute;inset:0;width:100%;height:100%;transition:opacity .7s ease}
@@ -526,7 +526,7 @@ function wipe(fn){
   @media(max-width:660px){#mg-tour .mg-room-title{font-size:clamp(17px,5.2cqw,28px);overflow-wrap:normal;word-break:keep-all}}
 html{scrollbar-gutter:stable}
 .wk{
-  --bg:#101211; --card:#17191a; --ink:#f2efe8; --sub:#8f8b84; --line:#ffffff17;
+  --bg:#0b0b0d; --card:#161618; --ink:#f2efe8; --sub:#8f8b84; --line:#ffffff17;
   --jp:"source-han-sans-cjk-ja","Zen Kaku Gothic New","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;
   --lat:"General Sans","Archivo","source-han-sans-cjk-ja","Zen Kaku Gothic New",sans-serif;
   --ease:cubic-bezier(.22,.8,.2,1); --spring:cubic-bezier(.34,1.56,.64,1);
@@ -554,7 +554,7 @@ html{scrollbar-gutter:stable}
 .wk-card{padding:clamp(44px,6vw,80px) 0;border-top:1px solid var(--line);scroll-margin-top:8px}
 .wk-body{display:grid;gap:16px;max-width:640px}
 .wk-head{display:flex;align-items:center;gap:16px}
-.wk-icon{flex:none;width:56px;aspect-ratio:1;border-radius:26%;overflow:hidden;background:#1d1f21;display:grid;place-items:center;box-shadow:0 0 0 1px var(--line)}
+.wk-icon{flex:none;width:56px;aspect-ratio:1;border-radius:26%;overflow:hidden;background:#1a1a1d;display:grid;place-items:center;box-shadow:0 0 0 1px var(--line)}
 .wk-icon img{width:70%;height:70%;object-fit:contain}
 .wk-icon.is-full{background:none}.wk-icon.is-full img{width:100%;height:100%;object-fit:cover}
 .wk-card h3{font:600 clamp(26px,3.4vw,38px)/1.1 var(--lat);letter-spacing:-.02em}
@@ -584,6 +584,15 @@ html{scrollbar-gutter:stable}
   box-shadow:0 0 0 1px #ffffff14,0 24px 40px -28px #000}
 .wk-plate figure:not(.is-phone) img{object-fit:cover;object-position:top}
 .wk-plate figure.is-phone{width:calc((var(--h) - var(--pad) * 2) * var(--r) * .965)}
+.wk-track{gap:clamp(12px,2vw,28px)}
+@media (min-width:900px){.wk-shots{--h:min(62vh,560px)}.wk-shots:has(.is-phone){--h:min(78vh,700px)}}
+.wk-shots{position:relative}
+.wk-nav{display:none}
+@media (hover:hover) and (pointer:fine){
+  .wk-nav{position:absolute;right:0;top:calc(-1 * clamp(28px,4vw,44px) - 48px);display:flex;gap:8px}
+  .wk-nav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--ink);font:500 16px/1 var(--lat);cursor:pointer;transition:border-color .2s,background .2s}
+  .wk-nav button:hover{border-color:#f2efe880;background:#ffffff0a}
+  .wk-nav button:disabled{opacity:.3;cursor:default}}
 
 /* ROY */
 .wk-vids{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:clamp(28px,4vw,44px)}
@@ -995,6 +1004,8 @@ html{scrollbar-gutter:stable}
       let touch=null;
       track.addEventListener("touchstart",e=>{touch={x:e.touches[0].clientX,last:current()===n-1}},{passive:true});
       track.addEventListener("touchend",e=>{if(!touch)return;const dx=e.changedTouches[0].clientX-touch.x;if(touch.last&&dx<-40&&current()===n-1)go(0);touch=null},{passive:true});
+      if(n>1){box.insertAdjacentHTML("afterbegin",'<div class="wk-nav"><button type="button" data-d="-1" aria-label="前の画面">←</button><button type="button" data-d="1" aria-label="次の画面">→</button></div>');
+        box.querySelectorAll(".wk-nav button").forEach(b=>b.onclick=()=>{const c=current(),d=+b.dataset.d;go(d<0&&c===0?n-1:c+d)})}
       if(!dots.length)return;
       const sync=()=>{const i=current();dots.forEach((d,k)=>d.classList.toggle("is-on",k===i))};
       let raf=0;track.addEventListener("scroll",()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;sync()})},{passive:true});
