@@ -15,7 +15,7 @@
 .dp-sheep{position:absolute;right:4%;bottom:0;z-index:3;width:44%;aspect-ratio:1;pointer-events:none;transform:translateY(105%);
   transition:transform 360ms cubic-bezier(.4,0,.6,1)}
 .dp-sheep svg{display:block;width:100%;height:100%}
-.dp-sheep.is-on{transform:translateY(34%);transition:transform 590ms cubic-bezier(.34,1.4,.64,1)}
+.dp-sheep.is-on{transform:translateY(24%);transition:transform 590ms cubic-bezier(.34,1.4,.64,1)}
 
 /* YouTube: ボタンの再生マークが一時停止に */
 .dp-play{display:inline-block;width:.8em;height:.8em;background:currentColor;vertical-align:-.04em;

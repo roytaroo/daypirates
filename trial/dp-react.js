@@ -5,9 +5,9 @@
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion:reduce)');
   const SHEEP = '<svg viewBox="0 0 40 40" aria-hidden="true"><g fill="#fff"><circle cx="11" cy="15" r="7"/><circle cx="20" cy="11" r="8"/><circle cx="29" cy="15" r="7"/><circle cx="9" cy="24" r="6"/><circle cx="31" cy="24" r="6"/><circle cx="20" cy="30" r="10"/></g>'
-    + '<ellipse cx="7" cy="22" rx="4.5" ry="2.4" fill="#3b3433" transform="rotate(-20 7 22)"/><ellipse cx="33" cy="22" rx="4.5" ry="2.4" fill="#3b3433" transform="rotate(20 33 22)"/>'
-    + '<ellipse cx="20" cy="25" rx="8" ry="9.5" fill="#3b3433"/><circle cx="16.6" cy="23.5" r="1.6" fill="#fff"/><circle cx="23.4" cy="23.5" r="1.6" fill="#fff"/>'
-    + '<ellipse cx="20" cy="30" rx="2.2" ry="1.2" fill="#6b605e"/></svg>';
+    + '<ellipse cx="7" cy="22" rx="4.5" ry="2.4" fill="#1a1d3d" transform="rotate(-20 7 22)"/><ellipse cx="33" cy="22" rx="4.5" ry="2.4" fill="#1a1d3d" transform="rotate(20 33 22)"/>'
+    + '<ellipse cx="20" cy="25" rx="8" ry="9.5" fill="#1a1d3d"/><circle cx="16.6" cy="23.5" r="1.6" fill="#fff"/><circle cx="23.4" cy="23.5" r="1.6" fill="#fff"/>'
+    + '<ellipse cx="20" cy="30" rx="2.2" ry="1.2" fill="#3a3f6e"/></svg>';
 
   // ---- 反応 ----
   // BOWFLIT: 押している間は矢が左へ引かれ、離すと右へ飛ぶ(研究 components/release-button.js)
