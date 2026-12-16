@@ -113,7 +113,7 @@
 - トップの背景は自作の銀河(`.dr-orbit`を`.mg-sticky`直下に移動、z-index 4)。元の廊下の粒子(`.mg-corridor`/`.mg-sky`/`.mg-haze`)は隠している。円を回すと渦が回り、回すほど明るく、正面の作品の色に染まる
 - 読み込み画面: 暗いロゴが左から金色に満ちていき(下に細い進み具合の線)、満ちたら光が走り、ロゴがそのままトップのロゴ(`.dr-logo`)の位置へ飛んで収まる。読み込み中は`html.dp-loading`で`.dr-logo`を隠す
 - 枚数は下の点(大きめ、押すとその枚へ。今の枚は横長)。右上の←→ボタンはやめた
-- (12/15) 右上の「Contact」は「SNS」に変更。中身は`.dp-sns`の一覧(YouTube / X / Twitch / note / Discord / Mail)。リンクはすべて roy_megami。Discordは https://discord.gg/8GnWBd3QT
+- (12/15) 右上の「Contact」は「SNS」に変更。中身は`.dp-sns`の一覧(YouTube / X / Twitch / note / Discord / クラフターズコロニー(マイクラ配布サイト) / Mail)。リンクはすべて roy_megami。Discordは https://discord.gg/8GnWBd3QT
 - (12/15) リポジトリ名を `daypirates` に変更(だいきが手で)。サイトは https://roytaroo.github.io/daypirates/
 - SNSは丸いガラスの板(角30px、ぼかし)に、ブランド色の丸いアイコン付きのタイルを2列(アイコンはsimple-iconsのパス)。閉じるは丸い×
 - **金・ベージュ系の色(#c9b18a / #f4ede0 など)は「変な色合い」と言われたので全部やめて、白とグレーにした。** 選択中の四角(フォーカスの枠)はキーボード操作の時だけ丸い白い輪(`html.kbd`)
