@@ -16,7 +16,7 @@
     ['pointerup', 'pointercancel', 'pointerleave', 'blur', 'keyup'].forEach(t => el.addEventListener(t, up));
     el.addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') el.classList.add('is-pressed'); });
   }
-  const SEL = '.dp-btn,.wk-link,.dv-vote,.dv-watch,#mg-tour .dp-sns a,#mg-tour .mg-hud nav button,.dp-menu-btn,.dp-menu a,.dp-contact .dp-btn';
+  const SEL = '.dp-btn,.wk-link,.wk-index a,.dv-vote,.dv-watch,#mg-tour .dp-sns a,#mg-tour .mg-hud nav button,.dp-menu-btn,.dp-menu a,.dp-contact .dp-btn';
   const scan = root => (root.querySelectorAll ? root.querySelectorAll(SEL) : []).forEach(press);
   scan(document);
   // 作品一覧や展示の画面は後から組み立てられるので、増えた分にも付ける
