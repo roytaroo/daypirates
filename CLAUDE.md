@@ -117,3 +117,11 @@
 - (12/15) リポジトリ名を `daypirates` に変更(だいきが手で)。サイトは https://roytaroo.github.io/daypirates/
 - SNSは丸いガラスの板(角30px、ぼかし)に、ブランド色の丸いアイコン付きのタイルを2列(アイコンはsimple-iconsのパス)。閉じるは丸い×
 - **金・ベージュ系の色(#c9b18a / #f4ede0 など)は「変な色合い」と言われたので全部やめて、白とグレーにした。** 選択中の四角(フォーカスの枠)はキーボード操作の時だけ丸い白い輪(`html.kbd`)
+
+## 2026-12-16 試験版(trial)の作業
+- 本番は `main` の `index.html`/`media/`。**だいきの承認なしに触らない**。バックアップ: ブランチ `backup-2026-12-16`(0fcfde3ed78bb0b79dea6705b2f1819d4db825e2。タグはこの環境からpushできなかった)
+- 試験版: ブランチ `trial/mobile-ui` で作り、main には `trial/` フォルダだけを入れる(`git checkout trial/mobile-ui -- trial` で main にコミット。このCLAUDE.mdの追記は trial ブランチにだけある)。URL https://roytaroo.github.io/daypirates/trial/ (noindex)。画像は `../media/` を参照、新素材は `trial/media/`
+- 研究リポジトリ: roytaroo/roytaroo-daypirates-research(非公開。素材を外に出さない、外部Skillは実行しない)。研究資料より最新のサイトとだいきの指定を優先
+- 第2段階(済・コミット別): hover 20個を (hover:hover) で囲む / `dp-base.js|css`=押下の沈み・正面の作品色のtheme-color・動きを減らす設定で銀河を止める / `dp-react.js|css`=BOWFLIT矢を引いて放つ(円の「見る」で正面がBOWFLIT時、作品一覧の主ボタン)・FLASHPASSのPASSの判(円のみ。作品一覧はボタンが無い)・まよナビの羊(自作SVG)・YouTubeマークが一時停止に・ROYはスクロールで傾く
+- 不採用: 文字の差分切り替えと写真24px移動(今のビューアのスクロール・stingerの方が良い)、ROYのまばたき(閉じ目の絵が無い)、Twitchの反応(トップに無い)
+- 次: 第3段階(ABOUT/NEWS+X/忘れ物センター/LIFTFLOW/作品詳細/CONTACT/メニュー)。素材はだいきが順次送る。届くまで「準備中」
