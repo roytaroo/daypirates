@@ -51,21 +51,21 @@
   <div class="mg-frame"><div class="mg-piece"><img alt=""></div></div>
   <figcaption class="mg-plate"><div class="mg-meta"><small>Minecraft 統合版 · 弓PvP</small><div class="mg-pager"><button type="button" data-by="-1" aria-label="前の画像">←</button><output></output><button type="button" data-by="1" aria-label="次の画像">→</button></div></div>
   <div class="mg-plate-head"><h2 id="room-1">BOWFLIT</h2></div>
-  <p>空中で壁を蹴り、固有能力で相手の射線を外す。矢を2発受ければ脱落。最後のひとりになるまで戦う弓PvP。</p><div class="mg-actions"><a href="https://roytaroo.github.io/bowflit-site/" target="_blank" rel="noopener noreferrer">公式サイト ↗</a><a href="https://roytaroo.github.io/bowflit-site/wiki/" target="_blank" rel="noopener noreferrer">公式Wiki ↗</a></div></figcaption>
+  <p>弓のエイム、縦横無尽なアクション、キャラクター固有の能力が交錯する、ハイスピード弓バトル。敵を圧倒し、最後の一人まで生き残れ。</p><div class="mg-actions"><a href="https://roytaroo.github.io/bowflit-site/" target="_blank" rel="noopener noreferrer">公式サイト ↗</a><a href="https://roytaroo.github.io/bowflit-site/wiki/" target="_blank" rel="noopener noreferrer">公式Wiki ↗</a></div></figcaption>
  </figure>
 <figure class="mg-mount" aria-labelledby="room-2" inert hidden>
   <div class="mg-light" aria-hidden="true"></div>
   <div class="mg-frame"><div class="mg-piece"><img alt=""></div></div>
   <figcaption class="mg-plate"><div class="mg-meta"><small>受験学習アプリ</small><div class="mg-pager"><button type="button" data-by="-1" aria-label="前の画像">←</button><output></output><button type="button" data-by="1" aria-label="次の画像">→</button></div></div>
   <div class="mg-plate-head"><h2 id="room-2">FLASHPASS</h2></div>
-  <p>英単語を見た瞬間に意味が浮かぶまで。即答ドリル、古文の確認問題、科目別タイマーで受験勉強を記録する。</p><div class="mg-actions"></div></figcaption>
+  <p>【現在制作中】 英単語や古文の学習から勉強時間の管理まで、毎日の受験勉強をサポートする学習プラットフォーム。</p><div class="mg-actions"></div></figcaption>
  </figure>
 <figure class="mg-mount" aria-labelledby="room-3" inert hidden>
   <div class="mg-light" aria-hidden="true"></div>
   <div class="mg-frame"><div class="mg-piece"><img alt=""></div></div>
   <figcaption class="mg-plate"><div class="mg-meta"><small>ゲーム攻略サイト</small><div class="mg-pager"><button type="button" data-by="-1" aria-label="前の画像">←</button><output></output><button type="button" data-by="1" aria-label="次の画像">→</button></div></div>
   <div class="mg-plate-head"><h2 id="room-3">まよナビ</h2></div>
-  <p>進行度に合わせて次の目標を案内するゲーム攻略サイト。Core Keeperのボス図鑑、地図、料理シミュレーターを収録。</p><div class="mg-actions"><a href="https://roytaroo.github.io/kouryaku/mayonavi/" target="_blank" rel="noopener noreferrer">攻略サイト ↗</a><a href="https://roytaroo.github.io/kouryaku/mayonavi/corekeeper/" target="_blank" rel="noopener noreferrer">Core Keeper 攻略 ↗</a></div></figcaption>
+  <p>ゲームの進行に合わせた攻略ガイドから、充実した図鑑やマップ、便利な攻略ツールまで。ゲームをより深く知り、もっと楽しむための攻略サイト。</p><div class="mg-actions"><a href="https://roytaroo.github.io/kouryaku/mayonavi/" target="_blank" rel="noopener noreferrer">攻略サイト ↗</a><a href="https://roytaroo.github.io/kouryaku/mayonavi/corekeeper/" target="_blank" rel="noopener noreferrer">Core Keeper 攻略 ↗</a></div></figcaption>
  </figure>
 <figure class="mg-mount" aria-labelledby="room-4" data-exhibit="youtube" inert hidden>
   <div class="mg-light" aria-hidden="true"></div>
@@ -1037,6 +1037,8 @@ figure.dev .scr img,#dp-view .dv-fig.dev .scr img,.wk-track figure.dev .scr img,
 /* 選択中の四角は出さない(キーボード操作の時だけ丸い白い輪) */
 html:not(.kbd) :focus{outline:none!important}
 html.kbd :focus-visible{outline:2px solid #ffffffb3!important;outline-offset:3px!important;border-radius:12px}
+#dp-ring .dr-desc{-webkit-line-clamp:3;line-clamp:3}
+@media (max-height:640px){#dp-ring .dr-desc{-webkit-line-clamp:2}}
 </style>
 <script type="application/json" id="mg-library">{"rooms":[[{"src":"./media/bowflit-icon.webp","cap":"BOWFLIT","style":"logo","url":"","w":512,"h":512},{"src":"./media/bowflit-1.webp","cap":"公式サイト","style":"screen","url":"","w":1600,"h":907},{"src":"./media/bowflit-2.webp","cap":"ユニーク紹介 · SPLASH","style":"screen","url":"","w":1600,"h":907},{"src":"./media/bowflit-3.webp","cap":"WIDOW の能力とストーリー","style":"screen","url":"","w":1600,"h":907},{"src":"./media/bowflit-4.webp","cap":"キャラクター図鑑","style":"screen","url":"","w":1600,"h":907},{"src":"./media/bowflit-5.webp","cap":"バッジ一覧","style":"screen","url":"","w":1600,"h":908}],[{"src":"./media/flashpass-icon.webp","cap":"FLASHPASS","style":"logo","url":"","w":512,"h":512},{"src":"./media/room-1-2.webp","cap":"ホームと次の課題","style":"phone","url":"","w":720,"h":1561},{"src":"./media/room-1-3.webp","cap":"集中タイマー","style":"phone","url":"","w":720,"h":1561},{"src":"./media/room-1-4.webp","cap":"英単語で戦う探索","style":"phone","url":"","w":720,"h":1561},{"src":"./media/room-1-5.webp","cap":"毎日の勉強時間の記録","style":"phone","url":"","w":720,"h":1561}],[{"src":"./media/mayonavi-icon.webp","cap":"まよナビ","style":"logo","url":"","w":560,"h":549},{"src":"./media/mayonavi-1.webp","cap":"トップ","style":"phone","url":"","w":640,"h":1387},{"src":"./media/mayonavi-2.webp","cap":"ボス一覧","style":"phone","url":"","w":640,"h":1387},{"src":"./media/mayonavi-3.webp","cap":"モンスター詳細","style":"phone","url":"","w":640,"h":1387},{"src":"./media/mayonavi-4.webp","cap":"モンスター一覧","style":"phone","url":"","w":640,"h":1387},{"src":"./media/mayonavi-5.webp","cap":"エリアマップ","style":"phone","url":"","w":640,"h":1387},{"src":"./media/mayonavi-6.webp","cap":"料理","style":"phone","url":"","w":640,"h":1387}],[{"src":"./media/room-8-1.webp","cap":"えげつないバケモンが執着してくるゲーム","style":"video","url":"https://www.youtube.com/watch?v=nzSnmV1PZWQ","w":1200,"h":675},{"src":"./media/room-8-2.webp","cap":"ワガママ女の機嫌を取ろう！","style":"video","url":"https://www.youtube.com/watch?v=dhXs3yYp8zw","w":1200,"h":675},{"src":"./media/room-8-3.webp","cap":"みーんな逆張り","style":"video","url":"https://www.youtube.com/watch?v=NvmpdORaaFA","w":1200,"h":675},{"src":"./media/room-8-4.webp","cap":"あなたとは分かり合えません 【コードネーム】","style":"video","url":"https://www.youtube.com/watch?v=OZa89abChM4","w":1200,"h":675}],[{"src":"./media/room-9-1.webp","cap":"ROY","style":"logo","url":"","w":1000,"h":1000}]],"sting":"./media/stinger-once.webp"}</script>
 <script>
