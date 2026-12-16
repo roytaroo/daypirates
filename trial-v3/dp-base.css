@@ -1,0 +1,8 @@
+/* 試験版・第2段階の下地 */
+.dp-press{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.dp-press.is-pressed{transform:scale(.97);transition:transform 120ms cubic-bezier(.23,1,.32,1)}
+.dp-press:not(.is-pressed){transition-property:transform,background-color,color,opacity,box-shadow;transition-duration:460ms;transition-timing-function:cubic-bezier(.23,1,.32,1)}
+@media (prefers-reduced-motion:reduce){
+  .dp-press,.dp-press.is-pressed{transition:opacity 80ms linear}
+  .dp-press.is-pressed{transform:none;opacity:.72}
+}
