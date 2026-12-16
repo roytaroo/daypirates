@@ -1,0 +1,37 @@
+/* 試験版・優先1: 作品ごとに1つだけの小さな反応(押した瞬間)。形・色・配置は変えない */
+/* BOWFLIT: 矢(→ ↗)を引いて放つ。動きは JS の Web Animations */
+.dp-arrow{display:inline-block}
+
+/* FLASHPASS: アイコンに「PASS」の判 */
+.dp-stamp{position:absolute;right:6%;bottom:8%;z-index:3;pointer-events:none;font:700 10px/1 var(--lat,system-ui);font-size:calc(var(--sz,56px)*.17);
+  letter-spacing:.08em;color:#e5484d;border:.14em solid currentColor;border-radius:.32em;padding:.28em .4em .24em;
+  background:#ffffffe6;opacity:0;transform:rotate(-10deg) scale(1.5)}
+.dp-stamp.is-on{animation:dp-stamp 420ms cubic-bezier(.34,1.4,.64,1) forwards}
+.dp-stamp.is-off{opacity:1;transform:rotate(-10deg);transition:opacity .3s ease}
+.dp-stamp.is-off.is-gone{opacity:0}
+@keyframes dp-stamp{0%{opacity:0;transform:rotate(-18deg) scale(1.6)}35%{opacity:1}100%{opacity:1;transform:rotate(-10deg) scale(1)}}
+
+/* まよナビ: アイコンの陰から羊がのぞく(アイコンの中で下から少しだけ) */
+.dp-sheep{position:absolute;right:4%;bottom:0;z-index:3;width:44%;aspect-ratio:1;pointer-events:none;transform:translateY(105%);
+  transition:transform 360ms cubic-bezier(.4,0,.6,1)}
+.dp-sheep svg{display:block;width:100%;height:100%}
+.dp-sheep.is-on{transform:translateY(34%);transition:transform 590ms cubic-bezier(.34,1.4,.64,1)}
+
+/* YouTube: ボタンの再生マークが一時停止に */
+.dp-play{display:inline-block;width:.8em;height:.8em;background:currentColor;vertical-align:-.04em;
+  clip-path:polygon(15% 5%,15% 95%,55% 72%,55% 28%,55% 28%,55% 72%,95% 50%,95% 50%);transition:clip-path 200ms cubic-bezier(.23,1,.32,1)}
+.is-paused .dp-play{clip-path:polygon(14% 8%,14% 92%,40% 92%,40% 8%,60% 8%,60% 92%,86% 92%,86% 8%)}
+
+/* YouTube の赤いマーク(画像と同じ見た目をCSSで描き、中の三角を動かせるようにする) */
+.dp-yt{display:inline-grid;place-items:center;width:18px;height:13px;border-radius:3.5px;background:#ff0033;color:#fff;font-size:7px}
+.dp-yt .dp-play{width:7px;height:7px;margin-left:1px}
+
+/* ROY(作品一覧のキャラ): スクロール中だけ少し傾く */
+#w-roy .wk-roy-face{rotate:calc(var(--dp-tilt,0) * 1deg);transition:rotate .5s cubic-bezier(.23,1,.32,1)}
+
+@media (prefers-reduced-motion:reduce){
+  .dp-stamp.is-on{animation:none;opacity:1;transform:rotate(-10deg)}
+  .dp-sheep,.dp-sheep.is-on{transition:none}
+  .dp-play{transition:none}
+  #w-roy .wk-roy-face{rotate:none}
+}
