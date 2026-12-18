@@ -132,7 +132,24 @@
   const desk = page === 'about' && main.querySelector('.ab-desk');
   if (desk) {
     const st = desk.querySelector('.dk-stage'), mon = desk.querySelector('.dk-mon'), ph = desk.querySelector('.dk-ph'), crt = desk.querySelector('.dk-crt');
-    const KEYS = { mayonavi: [80.8, 68.2, 5.3, 8.5], flashpass: [85.8, 69.5, 5.4, 8.2], bowflit: [91.0, 71.2, 5.5, 9.6] };
+    const KEYS = { mayonavi: [80.551, 67.906, 5.685, 9.671], flashpass: [85.518, 69.394, 6.104, 10.096], bowflit: [90.664, 70.882, 6.224, 10.521] }; // 絵から切り抜いたキーの位置(%)
+    // 画面は絵の中で少し斜め。透明な穴の四隅(元画像1671x941のpx)に、画面を射影変換でぴったり合わせる
+    const QUAD = { mon: [[511, 234], [1135, 233], [1138, 551], [509, 551]], crt: [[1268, 332], [1506, 343], [1491, 543], [1251, 522]], ph: [[342, 415], [445, 415], [448, 644], [339, 643]] };
+    const GROW = { mon: .012, crt: .05, ph: .04 };
+    function homo(w, h, q) { // (0,0)-(w,h) の長方形を四角形 q に写す matrix3d
+      const [[x0, y0], [x1, y1], [x2, y2], [x3, y3]] = q, dx1 = x1 - x2, dx2 = x3 - x2, dy1 = y1 - y2, dy2 = y3 - y2, sx = x0 - x1 + x2 - x3, sy = y0 - y1 + y2 - y3;
+      const den = dx1 * dy2 - dx2 * dy1, g = (sx * dy2 - dx2 * sy) / den, hh = (dx1 * sy - sx * dy1) / den;
+      const a = x1 - x0 + g * x1, b = x3 - x0 + hh * x3, d = y1 - y0 + g * y1, e = y3 - y0 + hh * y3;
+      return `matrix3d(${a / w},${d / w},0,${g / w},${b / h},${e / h},0,${hh / h},0,0,1,0,${x0},${y0},0,1)`;
+    }
+    function place() {
+      const k = st.clientWidth / 1671;
+      [['mon', mon], ['crt', crt], ['ph', ph]].forEach(([n, el]) => {
+        const q = QUAD[n], cx = q.reduce((s, p) => s + p[0], 0) / 4, cy = q.reduce((s, p) => s + p[1], 0) / 4, gr = 1 + GROW[n];
+        el.style.transform = homo(el.offsetWidth, el.offsetHeight, q.map(([x, y]) => [(cx + (x - cx) * gr) * k, (cy + (y - cy) * gr) * k]));
+      });
+    }
+    new ResizeObserver(place).observe(st);
     const SCR = {
       bowflit: { mon: '../media/bowflit-1.webp', ph: null, line: '弓だけで戦う、Minecraft の対戦ゲーム。' },
       flashpass: { mon: null, ph: '../media/room-1-2.webp', line: '暗記と学習を支えるアプリ。開発中。' },
@@ -144,7 +161,7 @@
     order.forEach(id => {
       const [l, t, ww, hh] = KEYS[id], b = document.createElement('button');
       b.type = 'button'; b.className = 'dk-key'; b.dataset.k = id; b.setAttribute('aria-label', work(id).name + 'を画面に映す'); b.tabIndex = -1;
-      b.style.cssText = `left:${l}%;top:${t}%;width:${ww}%;height:${hh}%`; // 透明な押し場所(絵を切り抜いて重ねるとiPhoneでずれて二重に見えた)
+      b.style.cssText = `left:${l}%;top:${t}%;width:${ww}%;height:${hh}%`; b.innerHTML = `<img src="./media/desk-key-${id}.webp" alt="">`;
       st.append(b);
     });
     // テレビはずっとROYの動画のサムネ(トップのテレビと同じ)
