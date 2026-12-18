@@ -144,7 +144,7 @@
     order.forEach(id => {
       const [l, t, ww, hh] = KEYS[id], b = document.createElement('button');
       b.type = 'button'; b.className = 'dk-key'; b.dataset.k = id; b.setAttribute('aria-label', work(id).name + 'を画面に映す'); b.tabIndex = -1;
-      b.style.cssText = `left:${l}%;top:${t}%;width:${ww}%;height:${hh}%;background-size:${100 / ww * 100}% ${100 / hh * 100}%;background-position:${l / (100 - ww) * 100}% ${t / (100 - hh) * 100}%`;
+      b.style.cssText = `left:${l}%;top:${t}%;width:${ww}%;height:${hh}%`; // 透明な押し場所(絵を切り抜いて重ねるとiPhoneでずれて二重に見えた)
       st.append(b);
     });
     // テレビはずっとROYの動画のサムネ(トップのテレビと同じ)
