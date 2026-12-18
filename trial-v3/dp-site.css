@@ -145,9 +145,9 @@ html.pg body{font:500 15px/1.85 var(--jp);-webkit-font-smoothing:antialiased;tex
 .dk-tile{position:absolute;inset:0;display:grid;place-items:center;background:var(--c)}
 .dk-tile .ico{--s:58cqw!important;border-radius:14cqw}
 .dk-key{position:absolute;z-index:3;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-.dk-key img{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;transform-origin:50% 100%;transition:transform .16s cubic-bezier(.23,1,.32,1)}
-.dk-key.is-on img{transform:translateY(5%) scale(.985)}
-.dk-key.is-down img{transform:translateY(9%) scale(.97);transition-duration:.05s}
+.dk-key img{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;transform-origin:50% 100%;transition:transform .16s cubic-bezier(.23,1,.32,1),filter .16s cubic-bezier(.23,1,.32,1)}
+.dk-key.is-on img{transform:translateY(3%) scale(.99);filter:brightness(.94)}
+.dk-key.is-down img{transform:translateY(5%) scale(.98);filter:brightness(.9);transition-duration:.05s}
 .ab-desk{touch-action:pan-x pan-y}
 .dk-pick{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:clamp(14px,2vw,22px) 0 0}
 .dk-chip{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0 16px 0 8px;border-radius:99px;border:1px solid #ffffff1f;background:none;color:#ffffffa6;font:600 14px/1 var(--lat);cursor:pointer;
