@@ -26,7 +26,6 @@ window.DP = {
 
   // 新しいものを上に。work は works の id(無ければ null)。src は出典。
   news: [
-    { date: '2026-12-16', work: 'liftflow', title: 'LIFTFLOW alpha.7 の開発版を実機で確認', draft: true },
     { date: '2026-12-15', work: null, title: 'ROY の X アカウントを開設', link: 'https://x.com/roy_megami', draft: true },
     { date: '2026-12-14', work: 'wasuremono', title: '忘れ物センターのゲーム画面とサムネイルを Discord で先行紹介', draft: true },
     { date: '2026-11-11', work: 'bowflit', title: 'BOWFLIT v1.0.392 新マップ「廃工場」', src: 'BOWFLIT 公式サイト', link: 'https://roytaroo.github.io/bowflit-site/' },
