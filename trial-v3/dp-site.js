@@ -150,7 +150,7 @@
     // テレビはずっとROYの動画のサムネ(トップのテレビと同じ)
     const TV = [1, 2, 3, 4].map(i => `../media/room-8-${i}.webp`); let tv = 0;
     crt.innerHTML = TV.map((s, i) => `<img src="${s}" alt="" loading="lazy"${i ? '' : ' class="on"'}>`).join('');
-    if (!reduce.matches) setInterval(() => { const im = crt.children; im[tv].classList.remove('on'); tv = (tv + 1) % im.length; im[tv].classList.add('on'); }, 3600);
+    if (!reduce.matches) setInterval(() => { const im = crt.children, old = im[tv]; old.classList.replace('on', 'was'); tv = (tv + 1) % im.length; im[tv].classList.add('on'); setTimeout(() => old.classList.remove('was'), 600); }, 3600); // 新しい方を上から重ねる(半透明どうしで暗くならないように)
     const card = w => `<div class="dk-card" style="--c:${w.color};--k:${w.ink}">${icon(w, 64)}<p><b>${esc(w.name)}</b><small>${esc(SCR[w.id].line)}</small></p></div>`;
     let cur = '';
     function show(id) {
