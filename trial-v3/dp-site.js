@@ -128,6 +128,45 @@
       }).join('')}</ul></li>`).join('');
   }
 
+  // ABOUT: 作業机。キーを押すと、その作品が机の画面に映る(だいき支給の絵。画面3つは透明に抜いてある)
+  const desk = page === 'about' && main.querySelector('.ab-desk');
+  if (desk) {
+    const st = desk.querySelector('.dk-stage'), mon = desk.querySelector('.dk-mon'), ph = desk.querySelector('.dk-ph'), crt = desk.querySelector('.dk-crt');
+    const KEYS = { mayonavi: [80.8, 68.2, 5.3, 8.5], flashpass: [85.8, 69.5, 5.4, 8.2], bowflit: [91.0, 71.2, 5.5, 9.6] };
+    const SCR = {
+      bowflit: { mon: '../media/bowflit-1.webp', ph: null, line: '弓だけで戦う、Minecraft の対戦ゲーム。' },
+      flashpass: { mon: null, ph: '../media/room-1-2.webp', line: '暗記と学習を支えるアプリ。開発中。' },
+      mayonavi: { mon: null, ph: '../media/mayonavi-1.webp', line: '迷う時間を、冒険の時間に。' }
+    };
+    const order = ['mayonavi', 'flashpass', 'bowflit'];
+    const pick = desk.querySelector('.dk-pick');
+    pick.innerHTML = order.map(id => { const w = work(id); return `<button type="button" class="dk-chip" data-k="${id}" aria-pressed="false" style="--c:${w.color}">${icon(w, 28)}<span>${esc(w.name)}</span></button>`; }).join('');
+    order.forEach(id => {
+      const [l, t, ww, hh] = KEYS[id], b = document.createElement('button');
+      b.type = 'button'; b.className = 'dk-key'; b.dataset.k = id; b.setAttribute('aria-label', work(id).name + 'を画面に映す'); b.tabIndex = -1;
+      b.style.cssText = `left:${l}%;top:${t}%;width:${ww}%;height:${hh}%;background-size:${100 / ww * 100}% ${100 / hh * 100}%;background-position:${l / (100 - ww) * 100}% ${t / (100 - hh) * 100}%`;
+      st.append(b);
+    });
+    // テレビはずっとROYの動画のサムネ(トップのテレビと同じ)
+    const TV = [1, 2, 3, 4].map(i => `../media/room-8-${i}.webp`); let tv = 0;
+    crt.innerHTML = TV.map((s, i) => `<img src="${s}" alt="" loading="lazy"${i ? '' : ' class="on"'}>`).join('');
+    if (!reduce.matches) setInterval(() => { const im = crt.children; im[tv].classList.remove('on'); tv = (tv + 1) % im.length; im[tv].classList.add('on'); }, 3600);
+    const card = w => `<div class="dk-card" style="--c:${w.color};--k:${w.ink}">${icon(w, 64)}<p><b>${esc(w.name)}</b><small>${esc(SCR[w.id].line)}</small></p></div>`;
+    let cur = '';
+    function show(id) {
+      if (id === cur) return; cur = id; const w = work(id), s = SCR[id];
+      desk.querySelectorAll('[data-k]').forEach(b => { const on = b.dataset.k === id; b.classList.toggle('is-on', on); if (b.classList.contains('dk-chip')) b.setAttribute('aria-pressed', on); });
+      const swap = (el, html) => { const n = document.createElement('div'); n.className = 'dk-layer'; n.innerHTML = html; el.append(n);
+        requestAnimationFrame(() => requestAnimationFrame(() => n.classList.add('on'))); [...el.children].slice(0, -1).forEach(o => { o.classList.remove('on'); setTimeout(() => o.remove(), 400); }); };
+      swap(mon, s.mon ? `<img src="${s.mon}" alt="${esc(w.name)}の画面">` : card(w));
+      swap(ph, s.ph ? `<img src="${s.ph}" alt="${esc(w.name)}の画面">` : `<div class="dk-tile" style="--c:${w.color}">${icon(w, 40)}</div>`);
+    }
+    const press = b => { b.classList.add('is-down'); setTimeout(() => b.classList.remove('is-down'), 160); show(b.dataset.k);
+      const key = st.querySelector(`.dk-key[data-k="${b.dataset.k}"]`); if (key && key !== b) { key.classList.add('is-down'); setTimeout(() => key.classList.remove('is-down'), 160); } };
+    desk.addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (b) press(b); });
+    show('bowflit');
+  }
+
   if (page === 'contact') {
     main.querySelector('.ct-addr').innerHTML = esc(D.mail).replace('@', '<span>@</span>');
     main.querySelector('.is-mail').href = 'mailto:' + D.mail;
