@@ -151,7 +151,7 @@
     }
     new ResizeObserver(place).observe(st);
     const SCR = {
-      bowflit: { mon: '../media/bowflit-1.webp', ph: null, line: '弓だけで戦う、Minecraft の対戦ゲーム。' },
+      bowflit: { mon: '../media/bowflit-1.webp', ph: './media/bowflit-phone-1.webp', line: '弓だけで戦う、Minecraft の対戦ゲーム。' },
       flashpass: { mon: null, ph: '../media/room-1-2.webp', line: '暗記と学習を支えるアプリ。開発中。' },
       mayonavi: { mon: null, ph: '../media/mayonavi-1.webp', line: '迷う時間を、冒険の時間に。' }
     };
