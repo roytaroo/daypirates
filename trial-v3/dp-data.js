@@ -14,14 +14,14 @@ window.DP = {
     { id: 'bowflit', name: 'BOWFLIT', kind: 'GAME', genre: 'Minecraft 統合版・弓PvP', color: '#6a3cff', ink: '#fff',
       icon: '../media/bowflit-icon.webp', status: '公開中', url: 'https://roytaroo.github.io/bowflit-site/' },
     // 忘れ物センターと LIFTFLOW の色・頭文字アイコンは仮(素材が届いたら差し替え)
-    { id: 'wasuremono', name: '忘れ物センター', kind: 'GAME', genre: '3Dホラーアドベンチャー', color: '#d8432f', ink: '#fff',
-      icon: null, mono: '忘', status: '完成間近', tech: 'Unity / C#', env: 'PC' },
+    { id: 'wasuremono', name: '忘れ物センター', kind: 'GAME', genre: '3Dホラーアドベンチャー', color: '#f0b323', ink: '#1c1712',
+      icon: './media/wasuremono-icon.webp', mono: '忘', status: '完成間近', tech: 'Unity / C#', env: 'PC' },
     { id: 'flashpass', name: 'FLASHPASS', kind: 'APP', genre: '暗記・学習アプリ', color: '#2f6bff', ink: '#fff',
       icon: '../media/flashpass-icon.webp', status: '開発中' },
     { id: 'mayonavi', name: 'まよナビ', kind: 'WEB', genre: 'ゲーム攻略サービス', color: '#bdf04a', ink: '#16180f',
       icon: '../media/mayonavi-icon.webp', status: '公開中', url: 'https://roytaroo.github.io/kouryaku/mayonavi/' },
-    { id: 'liftflow', name: 'LIFTFLOW', kind: 'SOFTWARE', genre: 'Windows 拡張ソフト', color: '#20c3a6', ink: '#06231e',
-      icon: null, mono: 'LF', status: 'alpha.7', tech: 'C# / WPF', env: 'Windows' }
+    { id: 'liftflow', name: 'LIFTFLOW', kind: 'SOFTWARE', genre: 'Windows 拡張ソフト', color: '#56b6f6', ink: '#0d1b3a',
+      icon: './media/liftflow-icon.webp', mono: 'LF', status: 'alpha.7', tech: 'C# / WPF', env: 'Windows' }
   ],
 
   // 新しいものを上に。work は works の id(無ければ null)。src は出典。
